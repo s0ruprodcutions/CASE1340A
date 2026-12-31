@@ -1270,6 +1270,21 @@
       color: var(--text-muted);
       border-top: 1px solid var(--border);
     }
+
+    /* Static Cast Grid (before Prologue) */
+    .cast-section {
+      margin-bottom: 3rem;
+      scroll-margin-top: 76px;
+    }
+
+    .cast-section .char-art-wrap {
+      cursor: zoom-in;
+    }
+
+    .cast-section .char-info {
+      justify-content: center;
+      padding: 0.8rem 0.85rem;
+    }
   </style>
   <script>
     function handleImgError(img) {
@@ -1310,6 +1325,108 @@
         <p class="truth-line"><em>There is always only one truth!</em></p>
       </div>
     </div>
+
+    <div class="divider">• • •</div>
+
+    <!-- CAST (Static, spoiler-free) -->
+    <section class="cast-section" id="cast">
+      <div class="act-header">
+        <span class="act-label">Cast</span>
+        <h2>Characters</h2>
+      </div>
+
+      <div class="cards-board">
+        <article class="char-card">
+          <div class="char-art-wrap">
+            <img src="images/cards/week.png" alt="Week illustration" onerror="handleCardImgError(this)">
+            <div class="char-art-placeholder" style="display:none;"><span class="ph-icon">✦</span>Illustration slot<br><code>images/cards/week.png</code></div>
+          </div>
+          <div class="char-info"><div class="char-name">Week</div></div>
+        </article>
+
+        <article class="char-card">
+          <div class="char-art-wrap">
+            <img src="images/cards/protagonist.png" alt="Protagonist illustration" onerror="handleCardImgError(this)">
+            <div class="char-art-placeholder" style="display:none;"><span class="ph-icon">✦</span>Illustration slot<br><code>images/cards/protagonist.png</code></div>
+          </div>
+          <div class="char-info"><div class="char-name">Protagonist</div></div>
+        </article>
+
+        <article class="char-card">
+          <div class="char-art-wrap">
+            <img src="images/cards/scent.png" alt="Scent illustration" onerror="handleCardImgError(this)">
+            <div class="char-art-placeholder" style="display:none;"><span class="ph-icon">✦</span>Illustration slot<br><code>images/cards/scent.png</code></div>
+          </div>
+          <div class="char-info"><div class="char-name">Scent</div></div>
+        </article>
+
+        <article class="char-card">
+          <div class="char-art-wrap">
+            <img src="images/cards/grace.png" alt="Grace illustration" onerror="handleCardImgError(this)">
+            <div class="char-art-placeholder" style="display:none;"><span class="ph-icon">✦</span>Illustration slot<br><code>images/cards/grace.png</code></div>
+          </div>
+          <div class="char-info"><div class="char-name">Grace</div></div>
+        </article>
+
+        <article class="char-card is-gm">
+          <div class="char-art-wrap">
+            <img src="images/cards/stone.png" alt="Stone illustration" onerror="handleCardImgError(this)">
+            <div class="char-art-placeholder" style="display:none;"><span class="ph-icon">✦</span>Illustration slot<br><code>images/cards/stone.png</code></div>
+          </div>
+          <div class="char-info"><div class="char-name">Stone</div></div>
+        </article>
+
+        <article class="char-card">
+          <div class="char-art-wrap">
+            <img src="images/cards/page.png" alt="Page illustration" onerror="handleCardImgError(this)">
+            <div class="char-art-placeholder" style="display:none;"><span class="ph-icon">✦</span>Illustration slot<br><code>images/cards/page.png</code></div>
+          </div>
+          <div class="char-info"><div class="char-name">Page</div></div>
+        </article>
+
+        <article class="char-card">
+          <div class="char-art-wrap">
+            <img src="images/cards/jade.png" alt="Jade illustration" onerror="handleCardImgError(this)">
+            <div class="char-art-placeholder" style="display:none;"><span class="ph-icon">✦</span>Illustration slot<br><code>images/cards/jade.png</code></div>
+          </div>
+          <div class="char-info"><div class="char-name">Jade</div></div>
+        </article>
+
+        <article class="char-card">
+          <div class="char-art-wrap">
+            <img src="images/cards/courage.png" alt="Courage illustration" onerror="handleCardImgError(this)">
+            <div class="char-art-placeholder" style="display:none;"><span class="ph-icon">✦</span>Illustration slot<br><code>images/cards/courage.png</code></div>
+          </div>
+          <div class="char-info"><div class="char-name">Courage</div></div>
+        </article>
+
+        <article class="char-card">
+          <div class="char-art-wrap">
+            <img src="images/cards/south.png" alt="South illustration" onerror="handleCardImgError(this)">
+            <div class="char-art-placeholder" style="display:none;"><span class="ph-icon">✦</span>Illustration slot<br><code>images/cards/south.png</code></div>
+          </div>
+          <div class="char-info"><div class="char-name">South</div></div>
+        </article>
+
+        <article class="char-card bottom-left">
+          <div class="char-art-wrap">
+            <img src="images/cards/cash.png" alt="Cash illustration" onerror="handleCardImgError(this)">
+            <div class="char-art-placeholder" style="display:none;"><span class="ph-icon">✦</span>Illustration slot<br><code>images/cards/cash.png</code></div>
+          </div>
+          <div class="char-info"><div class="char-name">Cash</div></div>
+        </article>
+
+        <article class="char-card bottom-right">
+          <div class="char-art-wrap">
+            <img src="images/cards/sun.png" alt="Sun illustration" onerror="handleCardImgError(this)">
+            <div class="char-art-placeholder" style="display:none;"><span class="ph-icon">✦</span>Illustration slot<br><code>images/cards/sun.png</code></div>
+          </div>
+          <div class="char-info"><div class="char-name">Sun</div></div>
+        </article>
+      </div>
+    </section>
+
+    <div class="divider">• • •</div>
 
     <!-- ACT 0 -->
     <section class="act" id="act-0" data-act="0">
@@ -2132,7 +2249,7 @@
 
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightbox-img');
-    document.querySelectorAll('.img-frame img').forEach(img => {
+    document.querySelectorAll('.img-frame img, .cast-section .char-art-wrap img').forEach(img => {
       img.addEventListener('click', () => {
         if (img.style.display === 'none') return;
         lightboxImg.src = img.src;
