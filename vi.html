@@ -1271,6 +1271,13 @@
       border-top: 1px solid var(--border);
     }
   </style>
+  <script>
+    function handleImgError(img) {
+      img.style.display = 'none';
+      const placeholder = img.nextElementSibling;
+      if (placeholder) placeholder.style.display = 'block';
+    }
+  </script>
 </head>
 <body>
   <div id="progress-bar"></div>
@@ -1283,6 +1290,8 @@
         <a href="#act-0">Hồi 0</a>
         <a href="#act-1">Hồi 1</a>
         <a href="#act-2">Hồi 2</a>
+        <a href="#act-3">Hồi 3</a>
+        <a href="#act-4">Hồi 4</a>
       </nav>
       <div class="nav-actions">
         <button class="btn" id="roles-btn" type="button">VAI</button>
@@ -1470,17 +1479,288 @@
 
     <div class="divider">• • •</div>
 
-    <!-- DEMO END TEASER -->
-    <section class="act" id="demo-end" data-act="3">
-      <div class="coming-soon-box">
-        <strong>Hết Bản Demo</strong>
-        Cảm ơn bạn đã đọc! Hồi 3, các thẻ đoán vai, Hồi 4 và Vĩ Thanh được để dành cho bản đầy đủ.
+    <!-- ACT 3 -->
+    <section class="act" id="act-3" data-act="3">
+      <div class="act-header">
+        <span class="act-label">Hồi 3</span>
+        <h2>Thế Đối Đầu</h2>
+      </div>
+
+      <p>"Dậy đi, dậy đi tụi bây ơi," Khôi nói, giọng trầm hẳn xuống nhưng vẫn có nhịp. "Phát hiện hai cái xác: Đức và Tuấn đều đã chết."</p>
+      <p>Trong một giây, không ai thở nổi. Rồi cả bàn nổ tung, kiểu vậy...</p>
+      <p>"Đức với Tuấn hả... Vậy là đi hai mạng rồi..." Nam nói. "Suy ra, Akai Shuichi chắc chắn đã bắn Viên Đạn Bạc!"</p>
+      <p>Ờ thì, ai chả biết, thằng đần.</p>
+      <p>Từ nghĩa địa, Hương với Ngọc không được hó hé chữ nào, nên cái mặt tụi nó nói hết. Hương ngả phịch ra ghế, hai tay bịt miệng, vai run lên vì cười không thành tiếng. Bên cạnh, mắt Ngọc trợn to như cái dĩa, đảo qua đảo lại giữa Tuấn mới bị loại và mấy đứa còn sống như đang coi một vụ lật xe quay chậm.</p>
+      <p>Mà thật ra tôi còn nghĩ tới một khả năng khác. Có khi hai đứa nó đã đấu súng kiểu cao bồi miền Tây, kết quả hòa, chết cả đôi. Tôi thích tưởng tượng như vậy, dù cũng chẳng có mấy cách để chứng minh nó có xảy ra hay không.</p>
+
+      <figure class="illustration">
+        <div class="img-frame">
+          <img src="images/7.week-n-graces-standoff.jpg" alt="Màn đối đầu của Tuấn và Đức" onerror="handleImgError(this)">
+          <div class="img-placeholder">
+            Minh họa 7: <strong>Màn đối đầu của Tuấn và Đức</strong><br>
+            Đặt ảnh của bạn tại <code>images/7.week-n-graces-standoff.jpg</code>
+          </div>
+        </div>
+        <figcaption>Màn đối đầu của Tuấn và Đức.</figcaption>
+      </figure>
+
+      <p>Tuấn đẩy lá bài vào giữa bàn, mắt không chớp; Đức cũng y chang, hai đứa ngả ra ghế khoanh tay như đang ngồi hàng ghế đầu trong rạp coi Avengers: Doomsday. Dù sao thì, còn lại sáu người. Tiên với Anh nhìn nhau hoảng hốt, nhận ra chỗ trốn ngày càng ít và đứa tiếp theo có thể là mình.</p>
+      <p>Tôi quay đầu sang Tuấn, cảm nhận được mình vừa mất một đồng minh. Cậu ta chẳng thèm chớp mắt, chỉ ngả ra ghế, úp lá bài đẩy vào giữa rồi im thin thít, làm Hương càng cười toe sau hai bàn tay. Bên cạnh, Đức cũng đẩy bài của mình qua với cái vẻ tỉnh bơ y hệt, không đứa nào có vẻ cay cú gì hết, chỉ ngả ra khoanh tay như đang có vé hàng đầu coi một trận đá banh có một không hai.</p>
+      <p>Một đêm bay hai người. Cả bàn vừa teo lại còn một nửa. Tôi giữ mặt tỉnh queo trong khi đầu chạy đua qua mấy cái ghế còn lại. Bên kia bàn, Tiên với Anh trao nhau ánh mắt trợn tròn, hoảng loạn, cuối cùng cũng nhận ra đất để trốn còn chẳng bao nhiêu. Sau lưng tụi tôi, cả lớp vẫn vô tư không hay biết gì, cười nói như thể chẳng có vụ án mạng nào đang lên tới cao trào ở góc phòng.</p>
+      <p>Rồi, ở tận đầu bàn bên trái, Nam đứng phắt dậy.</p>
+      <p>"Đủ rồi," Nam nói, giọng vang lên chắc nịch một cách vội vàng. Nó đập thẻ xuống mặt bàn. "Tao là Kudo Shinichi."</p>
+      <p>Mọi cái đầu quay phắt về phía nó. Dĩ nhiên, tuyên bố vậy là to gan lắm.</p>
+      <p>Ở nghĩa địa, Ngọc vỗ trán cái bốp rồi gục cằm xuống bàn, còn Hương thì gần như rung bần bật trên ghế, cắn má trong mạnh tới mức trông sắp nổ tung. Vẻ không tin nổi dần chuyển thành mấy cái gật gù ra chiều đã hiểu.</p>
+      <p>"Đêm qua tao soi rồi," Nam tuyên bố, chỉ thẳng xuống đầu bàn về phía tôi. "Nó là người của Bọn Áo Đen. Treo nó ngay."</p>
+      <p>Góc bàn tụi tôi im phăng phắc, cắt ngang cả đám ồn ào phía sau.</p>
+      <p>Khoan đã.</p>
+      <p>Tôi nhìn chằm chằm Nam. Hấp tấp. Dễ bảo. Lúc nào cũng sẵn sàng lao ra đỡ cho đúng người. Shinichi thật có đời nào phun ra như vậy không, hay nó đang đặt cược tất cả vào một cú lừa cuối? Chưa biết được. Nhưng ván chưa kết thúc, nghĩa là GIN vẫn còn sống, và nếu tôi đếm đúng thì Bọn Áo Đen đã bay một hoặc hai mạng.</p>
+      <p>Dù gì đi nữa, nếu tôi ngồi im thì người đi tiếp theo là tôi. Tới lúc coi ai chớp mắt rồi.</p>
+      <p>Tôi đẩy ghế ra, từ từ đứng dậy. Không vội, không lớn tiếng. Tôi nhìn thẳng vào mắt Nam bên kia bàn, rồi để ánh mắt trôi qua ghế kế bên, chỗ Dũng.</p>
+      <p>"Không ngờ mày làm tới mức này luôn đó," tôi bình thản nói. "Được thôi. Tao mới là Kudo Shinichi."</p>
+
+      <figure class="illustration">
+        <div class="img-frame">
+          <img src="images/protag-vs-south.jpg" alt="Màn đối đầu thám tử" onerror="handleImgError(this)">
+          <div class="img-placeholder">
+            Minh họa 8: <strong>Màn đối đầu thám tử</strong><br>
+            Đặt ảnh của bạn tại <code>images/protag-vs-south.jpg</code>
+          </div>
+        </div>
+        <figcaption>Màn đối đầu thám tử.</figcaption>
+      </figure>
+
+      <p>Qua khóe mắt, tôi thấy Hương đứng hình, mắt mở to không tin nổi, rồi úp cả mặt vào hai bàn tay. Bên cạnh, Ngọc sặc một tràng cười câm, vai nảy tưng tưng. Đến Đức cũng nhướng một bên mày đầy nể phục, còn Tuấn hơi chồm tới, hai đứa dán mắt hoàn toàn vào màn đối đầu.</p>
+      <p>Công bằng mà nói, hai thằng cùng nhận là Shinichi nghĩa là có đứa đang liều cực lớn, chỉ để tấn công, hoặc để sống.</p>
+      <p>"Cái gì?" Trang buột miệng, suýt bật khỏi ghế. Mắt nhỏ khóa chặt vào tôi với vẻ chắc chắn không lẫn đi đâu được. "Mày nói thiệt đó hả? Đừng nghe nó nữa, rõ ràng nó đang bịa!"</p>
+      <p>"Không đời nào," Nam chơi tới luôn. "Mày xạo chắc luôn!"</p>
+      <p>"Có thể, ai biết được," tôi nhún vai. "Nhưng trước khi mọi người quyết ai xạo, thử nghĩ coi chuyện gì vừa xảy ra. Nam bảo nó soi tao, nên ai cũng muốn treo tao liền. Bình thường thôi, tại thiệt tình tao mà tin nó thì tao cũng làm vậy."</p>
+      <p>Tôi quơ tay về đầu bàn bên trái. "Tao biết mày mà, Nam. Tụi mình từng vậy rồi. Có ván hồi trước, lúc tin nhau, tụi mình cũng chơi chiêu y chang, nên mày tung cú này cũng không phải tự nhiên trên trời rơi xuống. Có điều... nếu mày tin Dũng tới mức chống lưng cho nó, thì sao người đứng ở đây lại là mày?"</p>
+      <p>Nam chớp mắt. "Tại... tao tin nó..?"</p>
+      <p>"Tao biết," tôi gật đầu. "Và tao lo đúng chỗ đó. Dũng, mày gần như chưa nói câu nào, vậy mà lần nào Nam mở miệng, mày cũng để nó gánh rủi ro. Một là Nam đang bảo vệ mày, hai là mày đang núp sau lưng nó. Người ta nói đứa khôn nhất ít khi nói trước. Nó để người khác lội xuống dò nước, rồi đứng yên trên bờ khi người ta chìm. Đúng là chiêu của phản diện."</p>
+      <p>Ở ngoài rìa, Ngọc hé mắt qua kẽ ngón tay, trố mắt nhìn hết Dũng tới hai chị em.</p>
+      <p>Bên kia bàn, Dũng không hề hoảng. Ngược lại, cậu ta ngồi thẳng lên, đan hai tay gọn gàng trên mặt bàn, rồi nhìn quanh một vòng bằng ánh mắt điềm tĩnh, sắc lẹm. Tôi nể thiệt đó.</p>
+      <p>"Được rồi, dừng lại và nghe kỹ coi nó đang làm gì," Dũng nói, giọng chắc nịch. "Nó đang quay hai bà bằng đòn tâm lý vì nó không có một mẩu bằng chứng nào. Nhìn sự thật đi: vừa có hai người chết, mà cả ván tui chưa tố một ai. Nếu tui thật sự là đứa giật dây trong bóng tối, mắc gì tui phải im tới tận phút chót? Tui đang canh coi ai sơ hở, và ngay lúc này, nó là đứa đang nhận vai đối chất vì hết đường."</p>
+      <p>Cậu ta liếc nhanh qua Trang, nhỏ gật đầu cái rụp, tay vẫn khoanh trước ngực. "Nó đang nói cho hai bà chóng mặt đó," Trang gằn thêm, chỉ vào tôi. "Đừng để nó lật kèo chỉ vì nó nói nghe tự tin."</p>
+      <p>"Với lại để ý đi, nó còn chẳng thèm trả lời lời tố của Nam," Dũng nói tiếp, chỉ thẳng vào tôi. "Nó không đưa kết quả soi. Nó không nói nó soi ai. Nó chỉ quay một vòng, chỉ vào tui, rồi cầu cho hai bà quên mất đứa đang nằm trên thớt là nó."</p>
+      <p>Cả bàn lặng đi một thoáng. Đến tôi cũng phải công nhận, phản đòn gọn thiệt.</p>
+      <p>"Ồ, muốn kết quả hả?" tôi đáp ngọt xớt, hai tay đặt lên mép bàn. "Được. Tụi mình đủ thời gian soi bốn người rồi, tao bày hết lên bàn luôn."</p>
+      <p>Tôi giơ một ngón tay. "Đầu tiên, tao soi Hương. Ra Áo Đen. Thấy chưa, tụi mình tiễn nó đi rồi."</p>
+      <p>Từ nghĩa địa, hàm Hương rớt hẳn xuống. Nó trừng tôi với vẻ bị phản bội tới câm nín, hai hàng chân mày chau lại sát tới mức sắp hun nhau, miệng nhép mấy chữ chắc chắn không được nói trong trường học, còn Ngọc thì suýt té ghế vì nín cười.</p>
+      <p>Tôi giơ thêm hai ngón, quay hẳn sang hai chị em. "Tiếp theo, tui soi Tiên với Anh. Cả hai đều sạch. Nên từ đầu tui đã biết hai bà không phải vấn đề."</p>
+      <p>Đối diện tôi, Tiên với Anh chớp mắt cùng một lượt, ngồi thẳng lên, tự nhiên có vẻ muốn nghe tôi nói hơn hẳn.</p>
+      <p>Cuối cùng, tôi hạ tay xuống, chỉ thẳng xuống đầu bàn. "Còn người cuối? Tao soi Dũng. Ra Tổ chức Áo Đen."</p>
+
+      <figure class="illustration">
+        <div class="img-frame">
+          <img src="images/protagonists-defend.jpg" alt="Kết quả điều tra thật (?)" onerror="handleImgError(this)">
+          <div class="img-placeholder">
+            Minh họa 9: <strong>Kết quả điều tra thật (?)</strong><br>
+            Đặt ảnh của bạn tại <code>images/protagonists-defend.jpg</code>
+          </div>
+        </div>
+        <figcaption>Kết quả điều tra thật (?).</figcaption>
+      </figure>
+
+      <p>Góc bàn tụi tôi lại im bặt.</p>
+      <p>"Xạo hay đó," Dũng nói gắt, dù một thoáng căng thẳng cuối cùng cũng làm quai hàm cậu ta cứng lại. "Thấy cái danh sách đó tiện ghê chưa? Nó nêu một đứa chết rồi, nịnh hai người chơi mới nhất, rồi dán tên tui vô cuối."</p>
+      <p>"Tiện, hay đơn giản là chuyện nó vậy," tôi bình tĩnh bật lại. "Mà nói thiệt đi Dũng: mày cũng đâu có nổi tiếng là chơi đàng hoàng, đúng không?"</p>
+      <p>Tôi giữ mắt dán vào Tiên với Anh, giọng nhẹ tênh, gần như tán dóc, kiểu chỉ đang nhắc lại một trò đùa nội bộ.</p>
+      <p>"Ba người là cùng một hội mà, đúng không?" tôi nói, khẽ hất tay về phía Dũng. "Hai bà dư biết ổng khoái phá cỡ nào. Có cơ hội quậy nguyên cái bàn là ổng không có ngồi im vô cớ đâu, và ổng cực kỳ biết cách nói nghe hợp lý trong lúc dắt hai bà thẳng xuống vực."</p>
+      <p>Qua khóe mắt, tôi bắt gặp Tiên trao với Anh một cái liếc nhanh đầy bất an. Tự nhiên hai người không chỉ nghe nữa, mà đang tua lại từng ván từng bị cậu ta chơi xỏ, không riêng gì trò này.</p>
+      <p>"Khoan, cái đó chẳng liên quan gì hết!" Dũng cãi, cái vỏ điềm tĩnh cuối cùng cũng nứt một đường khi cậu ta nhìn qua lại giữa hai chị em. "Tụi mình đang nói ván này! Tui đâu có nhận là Shinichi, Nam nhận mà! Với Trang ngồi ngay đó nhìn nó như biết tỏng nó xạo kìa!"</p>
+      <p>"Khoan đã!" Trang gắt, chồm tới, mặt nhăn lại. "Sao không ai chịu nghe tao hết vậy? Tao biết nó xạo, đừng có dính mấy câu dẻo mỏ của nó nữa!"</p>
+      <p>"Chính là chỗ đó," tôi chen vào êm ru, chống cả hai tay lên bàn. "Dũng à, mày đâu cần tự nhận. Mày khôn quá mà, mắc gì tự vẽ hồng tâm sau lưng khi đã có sẵn người chịu nhảy ra đỡ đạn cho. Nam lãnh đòn, mọi người nhìn tao, còn mày bước ra khỏi vòng này không trầy một miếng."</p>
+      <p>"Đừng có bẻ lái nữa!" Dũng gắt, nhìn thẳng vào Tiên với Anh. "Tính thử đi! Nếu tui thật sự giật dây, mắc gì tui để nó cột tui chung với Nam ngay lúc này, thay vì treo quách nó cho xong?"</p>
+      <p>Đột nhiên mắt cậu ta mở to, nửa giây sau mắt tôi cũng vậy. Có gì đó sai sai, và cả hai đứa đều biết. Nhưng chưa đứa nào kịp mở miệng thì Khôi đã cắt ngang. "Hết giờ thảo luận! Chuẩn bị bỏ phiếu."</p>
+      <p>Cả đám đứng hình, không được nói nữa, còn Đức ở nghĩa địa thì khịt một tiếng cười khẽ, khoái chí thiệt tình.</p>
+
+      <figure class="illustration">
+        <div class="img-frame">
+          <img src="images/somethings-wrong.jpg" alt="Hai thám tử nhận ra muộn màng" onerror="handleImgError(this)">
+          <div class="img-placeholder">
+            Minh họa 10: <strong>Hai thám tử nhận ra muộn màng</strong><br>
+            Đặt ảnh của bạn tại <code>images/somethings-wrong.jpg</code>
+          </div>
+        </div>
+        <figcaption>Hai thám tử nhận ra muộn màng.</figcaption>
+      </figure>
+
+      <p>Tiên từ từ quay sang Anh, thì thào. "Ờ mà, khoan... ổng hay chơi kiểu này thiệt á bà."</p>
+      <p>"Tui hết biết tin ai luôn rồi," Anh lí nhí đáp, ngó hết đầu bàn này tới đầu bàn kia. "Thôi cho hòa đi."</p>
+      <p>Từng cánh tay giơ lên, căng thẳng và dứt khoát.</p>
+      <p>Nam chỉ thẳng vào tôi. Trang theo liền, mắt không rời khỏi mắt tôi, tin chắc đã dồn được tôi vào góc. Dũng giơ tay về phía tôi không chút do dự.</p>
+      <p>Rồi, bên kia bàn, Tiên từ từ nâng tay, chỉ ngay vào Dũng. Một nhịp sau, Anh làm theo, giơ tay ngay cạnh tay cô em họ. Tôi chốt cuối cùng, cho đủ bộ.</p>
+      <p>Ba phiếu cho Dũng, ba phiếu cho tôi.</p>
+      <p>Hòa 3–3. Không ai nhúc nhích. Không ai cười. Ván chơi đơn giản là không chịu kết thúc.</p>
+      <p>Tôi giữ mặt không cảm xúc, nhưng tim hẫng một nhịp vì cơn nguy đã qua gần hết.</p>
+      <p>"Màn đêm lại buông xuống," Khôi tuyên bố, đảo mắt qua sáu người sống sót. "Cúi đầu xuống nào tụi bây..."</p>
+      <p>Có gì đó mách bảo tôi đây là đêm cuối cùng.</p>
+    </section>
+
+    <div class="divider">• • •</div>
+
+    <!-- ACT 3.5 / SUBSECTION: CHARACTER GUESSING CARDS -->
+    <section class="act act-subsection" id="act-3-cards">
+      <div class="act-header">
+        <span class="act-label">Hồi 3 · Giải Lao</span>
+        <h2>Lật Bài Ngửa (Bỏ Qua Được)</h2>
+      </div>
+      <p style="font-family: 'Inter', sans-serif; font-size: 0.88rem; color: var(--text-muted); text-align: center; margin-bottom: 1rem;">
+        Trước khi vào Hồi 4, hãy đoán vai ngay trên thẻ của từng người chơi. Lựa chọn của bạn được tự động lưu trên trình duyệt.
+      </p>
+      <div class="skip-bar">
+        <a href="#act-4" class="btn">Nhảy tới Hồi 4 →</a>
+      </div>
+      <div class="cards-board" id="cards-board"></div>
+      <div class="lock-bar">
+        <button class="btn btn-lock" id="lock-guesses-btn" type="button">Khóa Đáp Án</button>
+        <button class="btn" id="unlock-guesses-btn" type="button" style="display:none;">Mở Khóa Để Sửa</button>
+        <span class="lock-status-badge" id="lock-status-badge">Đã khóa</span>
+      </div>
+    </section>
+
+    <div class="divider">• • •</div>
+
+    <!-- ACT 4 -->
+    <section class="act" id="act-4" data-act="4">
+      <div class="act-header">
+        <span class="act-label">Hồi 4</span>
+        <h2>Đêm Cuối Cùng</h2>
+      </div>
+
+      <p>"Chào buổi sáng..." Khôi nói. Lần này không hát hò gì. "Ván này căng đétttt.. từ đầu tới giờ luôn..."</p>
+      <p>Khôi ngừng một chút, rồi tung ra một câu chấn động. "Đêm qua, Nam đã chết."</p>
+      <p>Nam nhìn lá bài của mình một hồi lâu, rồi thở hắt ra, đẩy nó vào giữa bàn. "Chắc là... xong game rồi ha." Nó không cãi cũng không than, chỉ quay sang Dũng, nhún vai một cái nhẹ như xin lỗi, rồi kéo ghế qua nhập bọn với mấy đứa kia.</p>
+      <figure class="illustration">
+        <div class="img-frame">
+          <img src="images/11-south-leaves.jpg" alt="Lời xin lỗi của Nam" onerror="handleImgError(this)">
+          <div class="img-placeholder">
+            Minh họa 11: <strong>Lời xin lỗi của Nam</strong><br>
+            Đặt ảnh của bạn tại <code>images/11-south-leaves.jpg</code>
+          </div>
+        </div>
+        <figcaption>Nam rời bàn với một cái nhún vai cuối.</figcaption>
+      </figure>
+      <p>Nghĩa địa dang rộng vòng tay đón nó. Ờ thì, vòng tay câm nín và "lạnh ngắt". Ngọc vỗ vỗ chỗ trống bên cạnh, Hương không phí một giây, chỉ thẳng vào tôi rồi quẹt ngón cái ngang cổ. Làm tôi hơi lạnh sống lưng thiệt, con này phải bỏ cái trò đó đi. Đằng kia, Đức chẳng thèm rời mắt khỏi cái bàn. Tuấn chỉ ngồi nhìn, tập trung nhất từ trước tới giờ tôi từng thấy.</p>
+      <p>Còn năm người: tôi, Dũng, Trang, Tiên và Anh. Cả đám đã né được đạn, sống sót qua một loạt án mạng, nghi kỵ đủ kiểu. Vậy mà vẫn còn ở đây...</p>
+      <p>"Thảo luậnnnn đi!" Khôi nói, đặt xấp bài xuống rồi để yên đó. "Tụi bây chỉ có ba phút. Xài cho đáng!"</p>
+      <p>"Là nó." Trang còn chẳng đợi Khôi nói hết câu. "Từ ngày đầu tới giờ là nó. Tao nói lúc đó, hôm sau tao nói nữa, giờ tao vẫn nói, và tao KHÔNG có rút lại..."</p>
+      <p>"Ừ, đúng là có nói," tôi gật gù. "Kiên định ghê. Ba tự hào về con lắm." Tôi nói như thể mình là ba nó. Trông nó cưng thật, muốn nó làm con mình ghê. Hương và Ngọc, khá chắc bọn nó cũng nghĩ vậy.</p>
+      <p>"Đừng. Bao. Giờ. Nha." Rõ ràng là nhỏ không muốn làm con ai nữa. Buồn ghê.</p>
+      <p>Dũng vẫn chưa động đậy. Cậu ta đang chìm trong suy nghĩ, nhìn cái ánh mắt đờ đẫn vào hư không là biết. Cậu ta đợi Trang nói hụt hơi, rồi úp cả hai bàn tay lên mặt bàn, chỉ nói với Tiên và Anh, như thể tôi đã rời bàn từ lâu.</p>
+      <p>"Khỏi cần biết ai nói hay hơn," cậu ta nói. "Đếm với tui nè. Lúc nó đưa kết quả soi thì đã qua mấy đêm rồi?"</p>
+      <p>Tiên nhíu mày, bắt đầu gập từng ngón tay. "Đầu tiên là Ngọc... rồi tới cái đêm yên ắng... rồi Đức với Tuấn."</p>
+      <figure class="illustration">
+        <div class="img-frame">
+          <img src="images/12-counting-fingers.jpg" alt="Tiên đếm ngón tay" onerror="handleImgError(this)">
+          <div class="img-placeholder">
+            Minh họa 12: <strong>Tiên đếm ngón tay</strong><br>
+            Đặt ảnh của bạn tại <code>images/12-counting-fingers.jpg</code>
+          </div>
+        </div>
+        <figcaption>Ba đêm. Bốn cái tên.</figcaption>
+      </figure>
+      <p>Nó đó. Đúng cái thứ đã đập vào mặt cả hai đứa tôi nửa giây trước khi Khôi cắt ngang ở vòng trước. Ba đêm. Bốn cái tên. Chính tôi đã bày ra từng đứa, từ tốn, rõ ràng, bằng chính mấy ngón tay của mình, mà không một ai dừng lại để đếm. Kể cả tôi.</p>
+      <p>Ôi thôi xong. Toang.</p>
+      <p>Tim tôi làm một cú khó chịu hết sức. Còn mặt tôi, ơn trời, không nhúc nhích gì. Quá chuyên nghiệp, quá bình tĩnh, quá aura, quá ngầu. Tóm lại, để chuyện này thành cuộc cãi nhau về bốn cái tên của tôi là tôi thua. Cho nên nó không được phép là chuyện bốn cái tên.</p>
+      <p>Mắc cười ở chỗ, bài diễn văn hoành tráng của Nam tôi chưa từng tin. Một giây cũng không. Nó tuôn ra nhanh quá, to quá, thèm được người ta nhìn quá. Người thật sự mang cái tên đó đâu có cầm nó kiểu vậy. Tin tôi đi, áo đi mượn mặc lên nó ra sao, tôi biết.</p>
+      <p>Tôi đâu cần thắng bài toán của cậu ta. Chỉ cần cậu ta không bao giờ giải xong. Ba phút, mà cậu ta đã xài mất một.</p>
+      <p>Thế là tôi chặn họng trước khi Tiên kịp gập tới ngón thứ hai, và tôi không hề vội.</p>
+      <p>"Muốn đếm gì thì đếm," tôi nói. "Mà thôi, biết gì không? Quăng danh sách của tui đi. Cả bốn luôn. Sẵn tay quăng luôn danh sách của thằng Nam vô chung sọt."</p>
+      <p>"Mày là đứa đưa cái danh sách đó ra mà!" Trang nói.</p>
+      <p>"Thì giờ tao thu hồi. Tái chế. Tốt cho môi trường lắm."</p>
+      <p>Mắt Dũng nheo lại. "Vậy mày không phải Shinichi."</p>
+      <p>"Mày nghe thằng Nam giống Shinichi không?"</p>
+      <p>"Tao đang hỏi mày."</p>
+      <p>"Còn tao đang hỏi về nó." Tôi quay sang hai chị em. "Ổng đứng lên, vơ cái tên bự nhất game, rồi chỉ tay. Hai bà có ngạc nhiên không? Có hỏi ổng câu nào không? Không hề. Cứ thế giơ tay là xong."</p>
+      <p>"Tui đâu có hỏi cái đó," Dũng nói. "Bốn lần soi. Ba đêm..."</p>
+      <p>"Ủa mà giờ Nam đâu rồi ta?" Tôi xoay người trên ghế, ngó qua nghĩa địa. Ngó hoài. Tiên cũng ngó theo, rồi tới Anh, và Nam, tội nghiệp, vẫy tay chào.</p>
+      <p>"Đừng có câu giờ nữa!" Trang gắt. "Nó làm vậy từ ngày đầu tới giờ rồi!"</p>
+      <p>"Ừ ha, vậy thì bất công với mày quá," tôi nói, xòe tay về phía nhỏ. "Mời. Kể từ ngày đầu. Đừng sót chỗ nào."</p>
+      <p>Và nhỏ không sót thiệt. Trang mà, làm gì cũng tới nơi tới chốn. Nhỏ kể tôi trông thảnh thơi ra sao, nói nhiều cỡ nào, nói ít cỡ nào, và trực giác của nhỏ phán gì về từng cái một. Dũng gọi tên nhỏ một lần, rồi hai lần, nhỏ giơ tay chặn luôn, mắt không thèm nhìn. Dù sao nhỏ cũng phe cậu ta mà. Nhỏ đang giúp.</p>
+      <p>"Khoan," Anh lầm bầm, ngó từ đầu bàn này sang đầu bàn kia. "Hồi nãy đang hỏi cái gì á?" Mấy ngón tay đã duỗi ra hết. Bả chẳng còn đếm gì nữa.</p>
+      <p>Ngon lành.</p>
+      <p>Tôi xoay ghế về phía hai chị em, cứ tà tà mà xoay, rồi hạ giọng xuống, để hai người phải chồm tới mới nghe được giữa đám ồn ào phía sau.</p>
+      <p>"Nghe nè. Hai bà đều từng bị ổng gài rồi. Tui cũng đâu bắt hai bà tin tui. Tên, số, gì cũng khỏi tin. Chỉ là đừng tin luôn ổng. Giờ ổng muốn hai bà ngồi làm toán, vì lo làm toán thì đâu có nhìn ổng. Tiên, vòng trước bà vote ổng đó. Lúc vote bà có thấy sai sai không?"</p>
+      <p>Tiên ngập ngừng. "Cũng không..."</p>
+      <p>"Vậy thì đừng để ổng nói cho bà hết tin cái đầu mình. Anh, bà mới chơi, nên tui chỉ cho một mẹo chẳng ai thèm chỉ: tới phút chót mà tự nhiên có người làm mọi thứ rối lên, thì hỏi coi ai là người cần nó rối."</p>
+      <p>Từ nghĩa địa, Nam lắc đầu dữ tới mức cái ghế kêu cót két. Khôi chỉ tay vào nó mà không thèm nhìn, nó đứng hình luôn.</p>
+      <p>"Một chuyện thôi," Dũng nói, lần này to hơn, và lần đầu tiên trong cả ván, giọng cậu ta không còn chút bình tĩnh nào. "Tiên. Đúng một chuyện thôi. Nó nói nó soi bốn người, mà lúc đó chỉ mới có..."</p>
+      <p>"Hết giờ."</p>
+      <p>Tay Khôi đập xuống bàn.</p>
+      <p>"Khoan, cho tui nói hết..."</p>
+      <p>"Hết giờ," Khôi lặp lại, khoái chí ra mặt. Nhìn nó kìa. Mấy ván trước là nó đã xin lỗi rồi cho thêm một phút rồi đó. Tôi chưa bao giờ tự hào về nó như vậy. Mà tôi cũng trông vào đúng chỗ đó.</p>
+      <figure class="illustration">
+        <div class="img-frame">
+          <img src="images/13-time.jpg" alt="Khôi hô hết giờ" onerror="handleImgError(this)">
+          <div class="img-placeholder">
+            Minh họa 13: <strong>Khôi hô hết giờ</strong><br>
+            Đặt ảnh của bạn tại <code>images/13-time.jpg</code>
+          </div>
+        </div>
+        <figcaption>Hết giờ.</figcaption>
+      </figure>
+      <p>Dũng há miệng một lúc, rồi ngậm lại. Cậu ta ngả ra ghế, mắt chạm mắt tôi. Cậu ta biết là tôi biết. Giờ thì hai đứa chẳng làm gì được nữa, tôi vì thêm một chữ là có thể hỏng hết, cậu ta vì không được phép nói thêm chữ nào. Cái bàn này quyết sao thì cả hai cũng phải chịu vậy.</p>
+      <p>"Đếm tới ba thì giơ tay," Khôi nói. "Một. Hai. Ba."</p>
+      <p>Ngón tay Trang đã chĩa vào tôi trước khi nó đếm tới hai. Dũng từ từ giơ tay, chỉ ngay giữa hai mắt tôi.</p>
+      <p>Tôi chỉ lại.</p>
+      <p>Tiên nhìn Dũng. Rồi nhìn tôi. Rồi lại nhìn Dũng, và tôi thấy môi bả mấp máy. Một... hai... ba...</p>
+      <p>Đừng mà.</p>
+      <p>"Tiên," tôi gọi.</p>
+      <p>"Không được nói," Khôi bảo.</p>
+      <p>Tôi ngậm miệng. Cũng chẳng sao. Bả đã ngước lên, đếm lộn, và thấy mặt tôi chờ sẵn ở đó với vẻ vô hại nhất mà tôi có. Tay bả giơ lên, lảo đảo đâu đó giữa bàn, rồi dừng ở Dũng.</p>
+      <p>Anh còn chẳng thèm giả bộ suy nghĩ. Bả liếc qua cô em rồi làm y chang.</p>
+      <p>"Ba phiếu cho Dũng," Khôi công bố. "Hai phiếu cho nó."</p>
+      <p>"Giỡn mặt hả?" Trang bật hẳn khỏi ghế. "Hai bà giỡn mặt thiệt hả?"</p>
+      <p>Dũng không nói gì. Cậu ta nhìn lá bài, bật cười một tiếng ngắn, khẽ, rồi úp nó đẩy vào giữa.</p>
+      <figure class="illustration">
+        <div class="img-frame">
+          <img src="images/14-four-in-three.jpg" alt="Lá bài cuối của Dũng" onerror="handleImgError(this)">
+          <div class="img-placeholder">
+            Minh họa 14: <strong>Lá bài cuối của Dũng</strong><br>
+            Đặt ảnh của bạn tại <code>images/14-four-in-three.jpg</code>
+          </div>
+        </div>
+        <figcaption>"Bốn. Trong ba đêm."</figcaption>
+      </figure>
+      <p>"Bốn," cậu ta nói với Tiên lúc đứng dậy. "Trong ba đêm."</p>
+      <p>Tiên chớp mắt. Bả cụp mắt xuống bàn tay, ba ngón lần lượt gập lại. Rồi bả nhìn chằm chằm ngón thứ tư.</p>
+      <p>"...Ủa."</p>
+      <p>Khôi gom bài, dộng cho ngay ngắn xuống bàn, rồi hít một hơi thật sâu, thật kịch tính. "Và như vậy, ván đấu đã kết thúc. Phe chiến thắng là..."</p>
+      <p>Chuông tan học ré lên át luôn giọng nó.</p>
+      <p>Ba chục cái ghế kéo ken két cùng lúc. Hương đã la cái gì đó vô mặt tôi, Ngọc cười tới đứng không nổi, Nam cố giải thích với không ai cụ thể, còn Đức xách cặp lên như thể nãy giờ chẳng dính gì tới mình. Tuấn dừng lại bên bàn tôi vừa đủ để gõ một cái, rồi đi luôn.</p>
+      <p>Vậy, ai đã nói dối?</p>
+      <p>Mọi người nghe hết những gì tôi kể rồi đó. Tôi thì chỉ tin chừng một nửa thôi.</p>
+    </section>
+
+    <div class="divider">• • •</div>
+
+    <!-- EPILOGUE (Released alongside Act 4) -->
+    <section class="act" id="epilogue" data-act="5">
+      <div class="act-header">
+        <span class="act-label">Vĩ Thanh</span>
+        <h2>Hạ Màn</h2>
+      </div>
+      <div class="coming-soon-box" id="epilogue-placeholder">
+        <strong>Khóa Tới Hết Hồi 4</strong>
+        Khóa đáp án ở phía trên. Khi Hồi 4 kết thúc và vai thật được công bố, điểm số và thẻ lật của bạn sẽ hiện ở đây.
+      </div>
+      <div id="epilogue-results-panel" style="display:none;">
+        <div class="epilogue-score-bar">
+          <span class="score-pill right" id="score-right">Đúng: 0</span>
+          <span class="score-pill wrong" id="score-wrong">Sai: 0</span>
+        </div>
+        <p style="font-family: 'Inter', sans-serif; font-size: 0.84rem; color: var(--text-muted); text-align: center; margin-bottom: 0.75rem;">
+          Đoán sai được tô đỏ — bấm vào thẻ đỏ để lật và xem vai thật.
+        </p>
+        <div class="epilogue-results-grid" id="epilogue-results-grid"></div>
       </div>
     </section>
   </main>
 
   <footer>
-    Án Mạng Đêm Halloween Trên Biển · Bản Demo (Hồi 0–2)
+    Án Mạng Đêm Halloween Trên Biển · Light Novel
   </footer>
 
   <!-- Spoiler-Free Role Roster Modal -->
@@ -1513,13 +1793,309 @@
     </div>
   </div>
 
+  <!-- Annoying Fake Captcha / Confirm Modal -->
+  <div class="modal-backdrop" id="captcha-modal" aria-hidden="true">
+    <div class="modal captcha-box" role="dialog" aria-labelledby="captcha-title">
+      <div class="modal-header">
+        <h3 id="captcha-title">Kiểm Tra An Ninh</h3>
+        <button class="btn" id="close-captcha" type="button">Hủy</button>
+      </div>
+      <p style="font-size: 0.86rem; color: var(--text-muted); margin-bottom: 0.6rem;" id="captcha-prompt">
+        Bạn chắc muốn xếp phe người này chứ? Chọn tất cả ô có <strong>MÙI KHẢ NGHI</strong>.
+      </p>
+      <div class="captcha-grid" id="captcha-grid"></div>
+      <div class="captcha-msg" id="captcha-msg"></div>
+      <button class="btn" id="verify-captcha" type="button">Xác Nhận</button>
+    </div>
+  </div>
+
   <!-- Image Lightbox -->
   <div id="lightbox">
     <img id="lightbox-img" src="" alt="Ảnh minh họa cỡ lớn">
   </div>
 
   <script>
-    // Scroll Progress + Active Act Highlight
+    const PLAYERS = [
+      { id: 'protagonist', name: 'NVC (Bạn)', seat: 'Far Right', deadAtAct: null },
+      { id: 'week', name: 'Tuấn', seat: 'Bottom Right', deadAtAct: 3 },
+      { id: 'stone', name: 'Khôi (Quản trò)', seat: 'Bottom Center', deadAtAct: null },
+      { id: 'grace', name: 'Đức', seat: 'Bottom Left-Center', deadAtAct: 3 },
+      { id: 'cash', name: 'Tiên', seat: 'Top Right', deadAtAct: null },
+      { id: 'sun', name: 'Anh', seat: 'Top Right-Mid', deadAtAct: null },
+      { id: 'page', name: 'Trang', seat: 'Top Mid', deadAtAct: null },
+      { id: 'scent', name: 'Hương', seat: 'Top Left-Mid', deadAtAct: 1 },
+      { id: 'jade', name: 'Ngọc', seat: 'Top Left', deadAtAct: 1 },
+      { id: 'south', name: 'Nam', seat: 'Far Left-In', deadAtAct: null },
+      { id: 'courage', name: 'Dũng', seat: 'Far Left', deadAtAct: null }
+    ];
+
+
+
+    // Annoying multi-confirm + fake captcha flow
+    const captchaModal = document.getElementById('captcha-modal');
+    const captchaGrid = document.getElementById('captcha-grid');
+    const captchaPrompt = document.getElementById('captcha-prompt');
+    const captchaMsg = document.getElementById('captcha-msg');
+    let pendingCheck = null;
+
+    const CAPTCHA_TILES = [
+      'Hương lườm', 'Cây viết', 'Phiếu bỏ qua',
+      'Shinichi xạo', 'Khoanh tay ngầu', 'Tuấn im re',
+      'Hòa 3-3', 'Đạn bạc', 'Ngủ khò khò'
+    ];
+
+    function buildCaptchaTiles() {
+      captchaGrid.innerHTML = '';
+      CAPTCHA_TILES.forEach((label, idx) => {
+        const tile = document.createElement('div');
+        tile.className = 'captcha-tile';
+        tile.dataset.idx = idx;
+        tile.textContent = label;
+        tile.addEventListener('click', () => tile.classList.toggle('selected'));
+        captchaGrid.appendChild(tile);
+      });
+    }
+
+    function startAnnoyingCheck(pid, chosenSide) {
+      const player = PLAYERS.find(p => p.id === pid);
+      pendingCheck = { pid, chosenSide, step: 0, name: player ? player.name : pid };
+      captchaMsg.textContent = '';
+      buildCaptchaTiles();
+      captchaPrompt.innerHTML = `Bạn chắc muốn xếp phe <strong>${pendingCheck.name}</strong> chứ? Chọn tất cả ô có <strong>MÙI KHẢ NGHI</strong>.`;
+      captchaModal.classList.add('open');
+      captchaModal.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeCaptcha() {
+      captchaModal.classList.remove('open');
+      captchaModal.setAttribute('aria-hidden', 'true');
+      pendingCheck = null;
+    }
+
+    document.getElementById('close-captcha').addEventListener('click', closeCaptcha);
+    captchaModal.addEventListener('click', (e) => { if (e.target === captchaModal) closeCaptcha(); });
+
+    document.getElementById('verify-captcha').addEventListener('click', () => {
+      if (!pendingCheck) return;
+      const selectedCount = captchaGrid.querySelectorAll('.captcha-tile.selected').length;
+      pendingCheck.step += 1;
+
+      if (pendingCheck.step === 1) {
+        captchaMsg.textContent = 'Chắc thiệt không đó? Tại Trang vẫn còn nghi.';
+        buildCaptchaTiles();
+        return;
+      }
+      if (pendingCheck.step === 2) {
+        captchaMsg.textContent = 'Chắc 100%, cấm đổi ý nha? Gợi ý: ai cũng xạo.';
+        buildCaptchaTiles();
+        return;
+      }
+      if (selectedCount < 2) {
+        captchaMsg.textContent = 'Rớt captcha: chọn chưa đủ ô khả nghi. Thử lại đi.';
+        buildCaptchaTiles();
+        return;
+      }
+
+      playerSides[pendingCheck.pid] = pendingCheck.chosenSide;
+      closeCaptcha();
+      });
+
+    // Build 11 Character Guessing Cards (3x3 + Cash & Sun centered as 10 & 11)
+    // Order:
+    // Row 1 (1,2,3): Week, Protagonist, Scent
+    // Row 2 (4,5,6): Grace, Stone (GM, no guess box), Page
+    // Row 3 (7,8,9): Jade, Courage (opposite Protagonist), South
+    // Row 4 (10,11): Cash, Sun
+    const CARD_ORDER = [
+      { id: 'week', name: 'Tuấn', status: 'Eliminated', img: 'images/cards/week.png' },
+      { id: 'protagonist', name: 'NVC', status: 'Alive', img: 'images/cards/protagonist.png' },
+      { id: 'scent', name: 'Hương', status: 'Eliminated', img: 'images/cards/scent.png' },
+      { id: 'grace', name: 'Đức', status: 'Eliminated', img: 'images/cards/grace.png' },
+      { id: 'stone', name: 'Khôi', status: 'GM', img: 'images/cards/stone.png', isGM: true },
+      { id: 'page', name: 'Trang', status: 'Alive', img: 'images/cards/page.png' },
+      { id: 'jade', name: 'Ngọc', status: 'Eliminated', img: 'images/cards/jade.png' },
+      { id: 'courage', name: 'Dũng', status: 'Alive', img: 'images/cards/courage.png' },
+      { id: 'south', name: 'Nam', status: 'Alive', img: 'images/cards/south.png' },
+      { id: 'cash', name: 'Tiên', status: 'Alive', img: 'images/cards/cash.png', posClass: 'bottom-left' },
+      { id: 'sun', name: 'Anh', status: 'Alive', img: 'images/cards/sun.png', posClass: 'bottom-right' }
+    ];
+
+    const ROLE_OPTIONS_HTML = `
+      <option value="">Chọn vai...</option>
+      <optgroup label="Phe Thám Tử">
+        <option value="Kudo Shinichi">Kudo Shinichi</option>
+        <option value="Mori Ran">Mori Ran</option>
+        <option value="Mori Kogoro">Mori Kogoro</option>
+        <option value="Suzuki Sonoko">Suzuki Sonoko</option>
+        <option value="Hiroshi Agasa">Hiroshi Agasa</option>
+        <option value="Akai Shuichi">Akai Shuichi</option>
+        <option value="Amuro Tooru">Amuro Tooru</option>
+      </optgroup>
+      <optgroup label="Bọn Áo Đen">
+        <option value="Gin">Gin</option>
+        <option value="Vermouth">Vermouth</option>
+        <option value="Hung Thủ">Hung Thủ</option>
+      </optgroup>
+    `;
+
+    const STORAGE_KEY = 'case1340a_vi_card_guesses';
+    const LOCK_KEY = 'case1340a_vi_guesses_locked';
+    const savedGuesses = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    let guessesLocked = localStorage.getItem(LOCK_KEY) === 'true';
+
+    // Fill in true roles here when Act 4 is finished (and set EPILOGUE_UNLOCKED = true)
+    const EPILOGUE_UNLOCKED = true;
+    const TRUE_ROLES = {
+      protagonist: 'Gin',
+      week: 'Vermouth',
+      grace: 'Akai Shuichi',
+      courage: 'Kudo Shinichi',
+      south: 'Mori Ran',
+      jade: 'Amuro Tooru',
+      page: 'Hiroshi Agasa',
+      scent: 'Hung Thủ',
+      cash: 'Mori Kogoro / Suzuki Sonoko',
+      sun: 'Mori Kogoro / Suzuki Sonoko'
+    };
+
+    const cardsBoard = document.getElementById('cards-board');
+    const lockBtn = document.getElementById('lock-guesses-btn');
+    const unlockBtn = document.getElementById('unlock-guesses-btn');
+    const lockBadge = document.getElementById('lock-status-badge');
+
+    CARD_ORDER.forEach(p => {
+      const card = document.createElement('article');
+      const statusClass = p.status.toLowerCase();
+      card.className = 'char-card'
+        + (p.isGM ? ' is-gm' : '')
+        + (statusClass === 'eliminated' ? ' is-eliminated' : '')
+        + (p.posClass ? ' ' + p.posClass : '');
+
+      const guessBlock = p.isGM ? '' : `
+        <div class="char-guess-wrap">
+          <div class="char-guess-label">
+            <span class="label-dot"></span>
+            <span>Bạn đoán</span>
+          </div>
+          <select class="char-guess-select" data-player="${p.id}" aria-label="Đoán vai của ${p.name}">
+            ${ROLE_OPTIONS_HTML}
+          </select>
+        </div>
+      `;
+
+      card.innerHTML = `
+        <div class="char-art-wrap">
+          <img src="${p.img}" alt="Tranh ${p.name}" onerror="handleCardImgError(this, '${p.id}')">
+          <div class="char-art-placeholder" style="display:none;">
+            <span class="ph-icon">✦</span>
+            Chỗ để tranh<br><code>${p.img}</code>
+          </div>
+        </div>
+        <div class="char-info">
+          <div class="char-name">${p.name}</div>
+          <div class="char-row">
+            <span class="status-pill ${statusClass}">${({Alive:'Còn sống',Eliminated:'Đã bị loại',GM:'Quản trò'})[p.status]}</span>
+          </div>
+          ${guessBlock}
+        </div>
+      `;
+
+      cardsBoard.appendChild(card);
+
+      if (!p.isGM) {
+        const sel = card.querySelector('.char-guess-select');
+        if (savedGuesses[p.id]) sel.value = savedGuesses[p.id];
+        sel.addEventListener('change', (e) => {
+          savedGuesses[p.id] = e.target.value;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(savedGuesses));
+        });
+      }
+    });
+
+    function applyLockState() {
+      document.querySelectorAll('.char-guess-select').forEach(sel => {
+        sel.disabled = guessesLocked;
+      });
+      lockBtn.style.display = guessesLocked ? 'none' : 'inline-flex';
+      unlockBtn.style.display = guessesLocked ? 'inline-flex' : 'none';
+      lockBadge.classList.toggle('visible', guessesLocked);
+      renderEpilogueResults();
+    }
+
+    function renderEpilogueResults() {
+      const placeholder = document.getElementById('epilogue-placeholder');
+      const panel = document.getElementById('epilogue-results-panel');
+      const grid = document.getElementById('epilogue-results-grid');
+      if (!EPILOGUE_UNLOCKED) {
+        placeholder.style.display = 'block';
+        panel.style.display = 'none';
+        return;
+      }
+
+      placeholder.style.display = 'none';
+      panel.style.display = 'block';
+      grid.innerHTML = '';
+
+      let rightCount = 0;
+      let wrongCount = 0;
+
+      CARD_ORDER.filter(p => !p.isGM).forEach(p => {
+        const guess = savedGuesses[p.id] || 'Chưa đoán';
+        const truth = TRUE_ROLES[p.id] || 'Chưa rõ';
+        const isRight = truth.split(' / ').includes(guess);
+        if (isRight) rightCount++; else wrongCount++;
+
+        const card = document.createElement('div');
+        card.className = 'result-flip-card ' + (isRight ? 'is-right' : 'is-wrong');
+        card.innerHTML = `
+          <div class="result-flip-inner">
+            <div class="result-face result-front">
+              <div class="result-tag">${isRight ? 'Đúng' : 'Sai · Bấm để lật'}</div>
+              <div class="result-name">${p.name}</div>
+              <div class="result-guess">${guess}</div>
+            </div>
+            <div class="result-face result-back">
+              <div class="result-tag">Vai Thật</div>
+              <div class="result-name">${p.name}</div>
+              <div class="result-guess">${truth}</div>
+            </div>
+          </div>
+        `;
+        if (!isRight) {
+          card.addEventListener('click', () => card.classList.toggle('flipped'));
+        }
+        grid.appendChild(card);
+      });
+
+      document.getElementById('score-right').textContent = `Đúng: ${rightCount}`;
+      document.getElementById('score-wrong').textContent = `Sai: ${wrongCount}`;
+    }
+
+    lockBtn.addEventListener('click', () => {
+      guessesLocked = true;
+      localStorage.setItem(LOCK_KEY, 'true');
+      applyLockState();
+    });
+
+    unlockBtn.addEventListener('click', () => {
+      guessesLocked = false;
+      localStorage.setItem(LOCK_KEY, 'false');
+      applyLockState();
+    });
+
+    applyLockState();
+
+    function handleCardImgError(img) {
+      img.style.display = 'none';
+      const placeholder = img.nextElementSibling;
+      if (placeholder) placeholder.style.display = 'block';
+    }
+
+    function syncHeaderVisibility() {
+      // Top bar is always fixed and visible at the top.
+    }
+
+    // Scroll Progress + Act Sync
     const actSections = Array.from(document.querySelectorAll('section.act[data-act]'));
     const navLinks = Array.from(document.querySelectorAll('.nav-links a'));
 
@@ -1534,12 +2110,14 @@
         if (sec.getBoundingClientRect().top <= headerOffset) activeSection = sec;
       }
       if (activeSection) {
+        const actNum = Number(activeSection.dataset.act);
+
         const id = activeSection.id;
         navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${id}`));
       }
     }
 
-    window.addEventListener('scroll', updateScrollState);
+    window.addEventListener('scroll', () => { updateScrollState(); syncHeaderVisibility(); });
 
     // Theme Toggle
     const themeBtn = document.getElementById('theme-btn');
@@ -1561,11 +2139,6 @@
     rolesModal.addEventListener('click', (e) => { if (e.target === rolesModal) rolesModal.classList.remove('open'); });
 
     // Image Fallback + Lightbox
-    function handleImgError(img) {
-      img.style.display = 'none';
-      const placeholder = img.nextElementSibling;
-      if (placeholder) placeholder.style.display = 'block';
-    }
 
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightbox-img');
