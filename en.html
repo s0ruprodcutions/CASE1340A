@@ -1,0 +1,2056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CASE 1340A</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f1115;
+      --surface: #171a21;
+      --surface-elevated: #1e222b;
+      --text: #e4e6eb;
+      --text-muted: #9aa0a6;
+      --accent: #d4a359;
+      --accent-soft: rgba(212, 163, 89, 0.14);
+      --crimson: #c44536;
+      --border: #2a2f3a;
+      --max-width: 720px;
+    }
+
+    body.paper-theme {
+      --bg: #f6f1e7;
+      --surface: #efe7d8;
+      --surface-elevated: #e7dcc7;
+      --text: #26221c;
+      --text-muted: #665d50;
+      --accent: #8f3d2e;
+      --accent-soft: rgba(143, 61, 46, 0.1);
+      --crimson: #9e2a2b;
+      --border: #d5c7b0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Lora', Georgia, serif;
+      line-height: 1.85;
+      font-size: 1.05rem;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Reading Progress Bar */
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--crimson), var(--accent));
+      z-index: 1000;
+      transition: width 0.08s linear;
+    }
+
+    /* Sticky Top Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+
+    .nav-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0.7rem 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-family: 'Cinzel', serif;
+      font-size: 0.95rem;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 0.3rem 0.58rem;
+      border-radius: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text);
+      background-color: var(--accent-soft);
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 0.35rem 0.7rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background-color: var(--surface-elevated);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Main Container */
+    main {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 5rem;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 2rem 0 2.75rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 2.5rem;
+    }
+
+    .hero .subtitle {
+      font-family: 'Inter', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.75rem;
+      color: var(--crimson);
+      margin-bottom: 0.75rem;
+    }
+
+    .hero h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.9rem, 4vw, 2.7rem);
+      line-height: 1.25;
+      color: var(--accent);
+      margin-bottom: 0.8rem;
+    }
+
+    .hero p {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Live Player Tracker Strip */
+    .tracker-panel {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+      margin-bottom: 2.5rem;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .tracker-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.85rem;
+    }
+
+    .tracker-title {
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+    }
+
+    .tracker-act-badge {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      background-color: var(--surface-elevated);
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .player-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 0.55rem;
+    }
+
+    .player-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      background-color: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.5rem 0.65rem;
+      transition: opacity 0.25s ease, border-color 0.2s ease;
+    }
+
+    .player-card.eliminated {
+      opacity: 0.52;
+      border-color: rgba(196, 69, 54, 0.55);
+    }
+
+    .player-card.eliminated .player-name {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .player-left {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      min-width: 0;
+    }
+
+    .death-x {
+      color: var(--crimson);
+      font-weight: 700;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .player-name {
+      font-size: 0.85rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .player-seat {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .side-select {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      background-color: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 0.22rem 0.35rem;
+      cursor: pointer;
+    }
+
+    .side-select.detectives {
+      border-color: #4ea8de;
+      color: #8ecae6;
+    }
+
+    .side-select.mib {
+      border-color: var(--crimson);
+      color: #f28482;
+    }
+
+    /* Act Styling */
+    section.act {
+      margin-bottom: 3.5rem;
+      scroll-margin-top: 76px;
+    }
+
+    .act-header {
+      text-align: center;
+      margin: 2.5rem 0 2rem;
+    }
+
+    .act-label {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .act-header h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.65rem;
+      color: var(--accent);
+    }
+
+    p {
+      margin-bottom: 1.25rem;
+      text-align: left;
+    }
+
+    /* Illustration Cards */
+    figure.illustration {
+      margin: 2.2rem 0;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+    }
+
+    .img-frame {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      border-radius: 6px;
+      background-color: var(--surface-elevated);
+      cursor: zoom-in;
+    }
+
+    .img-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      transition: transform 0.25s ease;
+    }
+
+    .img-frame img:hover { transform: scale(1.015); }
+
+    .img-placeholder {
+      padding: 3rem 1.5rem;
+      text-align: center;
+      border: 1px dashed var(--border);
+      border-radius: 6px;
+      color: var(--text-muted);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      display: none;
+    }
+
+    .img-placeholder code {
+      display: inline-block;
+      margin-top: 0.4rem;
+      padding: 0.15rem 0.45rem;
+      background-color: var(--bg);
+      color: var(--accent);
+      border-radius: 4px;
+      font-size: 0.8rem;
+    }
+
+    figure.illustration figcaption {
+      margin-top: 0.65rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      text-align: center;
+      font-style: italic;
+    }
+
+    /* Coming Soon Box for Act 4 */
+    .coming-soon-box {
+      text-align: center;
+      padding: 3.5rem 1.5rem;
+      background-color: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      font-family: 'Inter', sans-serif;
+      color: var(--text-muted);
+    }
+
+    .coming-soon-box strong {
+      display: block;
+      font-family: 'Cinzel', serif;
+      font-size: 1.5rem;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+    }
+
+    /* Epilogue Card Flip Section */
+    .epilogue-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+
+    .flip-card {
+      perspective: 900px;
+      height: 245px;
+      cursor: pointer;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0.9rem;
+      text-align: center;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .flip-front {
+      background: radial-gradient(circle at top, var(--surface-elevated), var(--surface));
+    }
+
+    .flip-front .card-crest {
+      font-family: 'Cinzel', serif;
+      font-size: 1.35rem;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+
+    .flip-front .card-player {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .flip-front .card-hint {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 0.45rem;
+    }
+
+    .flip-back {
+      transform: rotateY(180deg);
+      background-color: var(--surface-elevated);
+    }
+
+    .flip-back .slot-tag {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--crimson);
+      margin-bottom: 0.35rem;
+    }
+
+    .flip-back .slot-name {
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--accent);
+    }
+
+    .divider {
+      text-align: center;
+      color: var(--accent);
+      opacity: 0.5;
+      margin: 2.5rem 0;
+      letter-spacing: 0.5em;
+      font-size: 0.9rem;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1300;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 1.5rem;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-header h3 {
+      font-family: 'Cinzel', serif;
+      color: var(--accent);
+      font-size: 1.15rem;
+    }
+
+    .role-group h4 {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--crimson);
+      margin: 1rem 0 0.5rem;
+    }
+
+    .role-list {
+      list-style: none;
+      display: grid;
+      gap: 0.45rem;
+      font-size: 0.85rem;
+      line-height: 1.45;
+    }
+
+    .role-list li {
+      background-color: var(--surface-elevated);
+      padding: 0.55rem 0.75rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    .role-list strong { color: var(--accent); }
+
+    /* Fake Captcha / Troll Modal */
+    .captcha-box {
+      max-width: 430px;
+      text-align: center;
+    }
+
+    .captcha-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.45rem;
+      margin: 1rem 0;
+    }
+
+    .captcha-tile {
+      background-color: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.9rem 0.4rem;
+      font-size: 0.8rem;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .captcha-tile.selected {
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .captcha-msg {
+      min-height: 1.3rem;
+      font-size: 0.84rem;
+      color: var(--crimson);
+      margin-bottom: 0.75rem;
+    }
+
+    /* Lightbox */
+    #lightbox {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1500;
+      padding: 1.5rem;
+      cursor: zoom-out;
+    }
+
+    #lightbox.open { display: flex; }
+
+    #lightbox img {
+      max-width: 95vw;
+      max-height: 92vh;
+      border-radius: 8px;
+    }
+
+
+    /* Mobile & Touch Ergonomics */
+    html, body {
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    button, a, select, .captcha-tile, .flip-card {
+      touch-action: manipulation;
+    }
+
+    @media (max-width: 768px) {
+      header {
+        padding-top: env(safe-area-inset-top);
+      }
+
+      .nav-inner {
+        padding: 0.55rem 0.85rem;
+        gap: 0.5rem;
+      }
+
+      .brand {
+        font-size: 0.88rem;
+      }
+
+      .nav-links {
+        order: 3;
+        width: 100%;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 0.2rem;
+        gap: 0.25rem;
+      }
+
+      .nav-links::-webkit-scrollbar {
+        display: none;
+      }
+
+      .nav-links a {
+        flex: 0 0 auto;
+        font-size: 0.78rem;
+        padding: 0.35rem 0.65rem;
+        min-height: 36px;
+        display: inline-flex;
+        align-items: center;
+      }
+
+      .btn {
+        min-height: 36px;
+        padding: 0.4rem 0.68rem;
+        font-size: 0.78rem;
+      }
+
+      main {
+        padding: 1.5rem 0.95rem 4rem;
+      }
+
+      body {
+        font-size: 1rem;
+        line-height: 1.78;
+      }
+
+      .hero {
+        padding: 1.25rem 0 1.85rem;
+        margin-bottom: 1.6rem;
+      }
+
+      .tracker-panel {
+        padding: 0.85rem;
+        margin-bottom: 1.8rem;
+      }
+
+      .player-grid {
+        grid-template-columns: 1fr;
+        gap: 0.45rem;
+      }
+
+      .player-card {
+        padding: 0.55rem 0.7rem;
+      }
+
+      .side-select {
+        min-height: 36px;
+        font-size: 0.78rem;
+        padding: 0.3rem 0.45rem;
+      }
+
+      section.act {
+        scroll-margin-top: 104px;
+        margin-bottom: 2.6rem;
+      }
+
+      .act-header h2 {
+        font-size: 1.4rem;
+      }
+
+      figure.illustration {
+        margin: 1.5rem 0;
+        padding: 0.6rem;
+      }
+
+      .epilogue-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.65rem;
+      }
+
+      .flip-card {
+        height: 195px;
+      }
+
+      .modal {
+        max-height: 90vh;
+        padding: 1.1rem;
+        border-radius: 10px;
+      }
+
+      .captcha-tile {
+        min-height: 54px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.55rem 0.35rem;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .epilogue-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+
+    header#site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 900;
+    }
+
+    body {
+      padding-top: 64px;
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding-top: 98px;
+      }
+    }
+
+    .nav-inner {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+    }
+
+    .brand { justify-self: start; }
+    .nav-links { justify-self: center; }
+    .nav-actions { justify-self: end; }
+
+    .hero-synopsis {
+      max-width: 600px;
+      margin: 1rem auto 0;
+      text-align: center;
+    }
+
+    .hero-synopsis p {
+      text-align: center;
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      margin-bottom: 0.8rem;
+    }
+
+    .hero-synopsis .truth-line {
+      color: var(--accent);
+      margin-bottom: 0;
+    }
+
+    .skip-bar {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 1.15rem;
+    }
+
+    .epilogue-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 0.85rem;
+      margin-top: 1rem;
+    }
+
+    /* Span 2 columns each on a 6-col grid = 3 cards per row; last card centered */
+    .epilogue-grid .flip-card {
+      grid-column: span 2;
+      height: 225px;
+    }
+
+    .epilogue-grid .flip-card.last-card {
+      grid-column: 3 / span 2;
+    }
+
+    .suspicion-card {
+      margin-top: 1.6rem;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .suspicion-card h3 {
+      font-family: 'Cinzel', serif;
+      color: var(--accent);
+      font-size: 1.1rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .suspicion-card > p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 0.9rem;
+    }
+
+    .suspicion-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.75rem;
+      align-items: end;
+    }
+
+    .suspicion-controls label {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      font-size: 0.8rem;
+      color: var(--text);
+    }
+
+    .suspicion-controls select {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.84rem;
+      padding: 0.45rem 0.6rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background-color: var(--surface-elevated);
+      color: var(--text);
+    }
+
+    .suspicion-saved {
+      margin-top: 0.75rem;
+      font-size: 0.82rem;
+      color: var(--accent);
+      min-height: 1.1rem;
+    }
+
+    @media (max-width: 768px) {
+      .nav-inner {
+        display: flex;
+        flex-wrap: wrap;
+      }
+
+      .epilogue-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.65rem;
+      }
+
+      .epilogue-grid .flip-card,
+      .epilogue-grid .flip-card.last-card {
+        grid-column: span 1;
+        height: 185px;
+      }
+    }
+
+
+    /* Two-Section Character Guessing Cards (3x3 + 2 bottom) */
+    .cards-board {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 0.95rem;
+      margin-top: 1.1rem;
+      width: 100%;
+    }
+
+    .char-card {
+      grid-column: span 2;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .char-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    /* Cards 10 & 11 (Cash & Sun) centered together on row 4 */
+    .char-card.bottom-left {
+      grid-column: 2 / span 2;
+    }
+
+    .char-card.bottom-right {
+      grid-column: 4 / span 2;
+    }
+
+    .char-card.is-gm {
+      border-color: rgba(212, 163, 89, 0.65);
+    }
+
+    .char-card.is-eliminated .char-art-wrap img {
+      filter: grayscale(70%);
+      opacity: 0.72;
+    }
+
+    /* Section 1: Character Illustration */
+    .char-art-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3.6;
+      background: linear-gradient(180deg, var(--surface-elevated), var(--surface));
+      border-bottom: 1.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .char-art-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .char-art-placeholder {
+      text-align: center;
+      padding: 0.75rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .char-art-placeholder .ph-icon {
+      display: block;
+      font-size: 1.65rem;
+      color: var(--accent);
+      opacity: 0.65;
+      margin-bottom: 0.3rem;
+    }
+
+    /* Section 2: Name, Status, Your Guess */
+    .char-info {
+      padding: 0.75rem 0.85rem 0.9rem;
+      font-family: 'Inter', sans-serif;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      flex: 1;
+    }
+
+    .char-name {
+      text-align: center;
+      font-family: 'Cinzel', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.03em;
+    }
+
+    .char-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .char-row .label-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background-color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .status-pill {
+      font-weight: 600;
+      font-size: 0.74rem;
+      padding: 0.12rem 0.5rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .status-pill.alive {
+      color: #7ae582;
+      border-color: rgba(122, 229, 130, 0.35);
+      background-color: rgba(122, 229, 130, 0.08);
+    }
+
+    .status-pill.eliminated {
+      color: #f28482;
+      border-color: rgba(196, 69, 54, 0.45);
+      background-color: rgba(196, 69, 54, 0.12);
+    }
+
+    .status-pill.gm {
+      color: var(--accent);
+      border-color: rgba(212, 163, 89, 0.45);
+      background-color: var(--accent-soft);
+    }
+
+    .char-guess-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      margin-top: 0.1rem;
+    }
+
+    .char-guess-label {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .char-guess-label .label-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background-color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .char-guess-select {
+      width: 100%;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      padding: 0.42rem 0.55rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background-color: var(--surface-elevated);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .char-guess-select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .cards-save-note {
+      text-align: center;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      color: var(--accent);
+      min-height: 1.2rem;
+      margin-top: 0.85rem;
+    }
+
+    @media (max-width: 768px) {
+      .cards-board {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.65rem;
+      }
+
+      .cards-board .char-card,
+      .cards-board .char-card.bottom-left,
+      .cards-board .char-card.bottom-right {
+        grid-column: auto / span 1;
+      }
+
+      .cards-board .char-card.is-gm {
+        grid-column: 1 / -1;
+        max-width: 240px;
+        width: 100%;
+        justify-self: center;
+      }
+    }
+
+
+    /* Lock Guess Controls */
+    .lock-bar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-top: 1.25rem;
+    }
+
+    .btn-lock {
+      background-color: var(--accent);
+      color: #0f1115;
+      border-color: var(--accent);
+      font-weight: 600;
+      padding: 0.5rem 1.15rem;
+      font-size: 0.85rem;
+    }
+
+    .btn-lock:hover {
+      opacity: 0.92;
+      color: #0f1115;
+    }
+
+    .lock-status-badge {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      color: var(--accent);
+      display: none;
+    }
+
+    .lock-status-badge.visible {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .char-guess-select:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    /* Epilogue Result Score & Flip Cards */
+    .epilogue-score-bar {
+      display: flex;
+      justify-content: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+      margin: 1rem 0 1.4rem;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .score-pill {
+      padding: 0.42rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .score-pill.right {
+      color: #7ae582;
+      border-color: rgba(122, 229, 130, 0.4);
+      background-color: rgba(122, 229, 130, 0.08);
+    }
+
+    .score-pill.wrong {
+      color: #f28482;
+      border-color: rgba(196, 69, 54, 0.55);
+      background-color: rgba(196, 69, 54, 0.14);
+    }
+
+    .epilogue-results-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 0.9rem;
+      margin-top: 1rem;
+    }
+
+    .result-flip-card {
+      perspective: 900px;
+      height: 155px;
+      cursor: pointer;
+    }
+
+    .result-flip-card.is-right {
+      cursor: default;
+    }
+
+    .result-flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .result-flip-card.flipped .result-flip-inner {
+      transform: rotateY(180deg);
+    }
+
+    .result-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      padding: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-family: 'Inter', sans-serif;
+      gap: 0.35rem;
+    }
+
+    .result-flip-card.is-wrong .result-front {
+      border-color: #c44536;
+      background-color: rgba(196, 69, 54, 0.14);
+    }
+
+    .result-flip-card.is-right .result-front {
+      border-color: rgba(122, 229, 130, 0.45);
+      background-color: rgba(122, 229, 130, 0.08);
+    }
+
+    .result-back {
+      transform: rotateY(180deg);
+      border-color: var(--accent);
+      background-color: var(--surface-elevated);
+    }
+
+    .result-name {
+      font-family: 'Cinzel', serif;
+      font-size: 0.96rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .result-guess {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .result-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .result-flip-card.is-wrong .result-tag { color: #f28482; }
+    .result-flip-card.is-right .result-tag { color: #7ae582; }
+    .result-back .result-tag { color: var(--accent); }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem 3rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <div class="header-hover-zone" aria-hidden="true"></div>
+  <header id="site-header">
+    <div class="nav-inner">
+      <a href="#top" class="brand">CASE 1340A</a>
+      <nav class="nav-links" aria-label="Acts">
+        <a href="#act-0">Act 0</a>
+        <a href="#act-1">Act 1</a>
+        <a href="#act-2">Act 2</a>
+        <a href="#act-3">Act 3</a>
+        <a href="#act-4">Act 4</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="btn" id="roles-btn" type="button">ROLES</button>
+        <button class="btn" id="theme-btn" type="button">Paper Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div class="subtitle">A SORU'S PRODUCT</div>
+      <h1>CASE 1340A: THE BLACK HALLOWEEN CRUISE</h1>
+      <div class="hero-synopsis">
+        <p><em>A luxury cruise ship sails into the dark ocean, alive with the masks and shadows of Halloween night. Somewhere among the disguised guests, cold-blooded agents in black have slipped aboard, hunting for a single target: Kudo Shinichi.</em></p>
+        <p><em>Around a quiet classroom table, ten face-down cards turn a casual afternoon into a silent battle of wits. Every glance is a clue, every word is a test, and no one is quite who they claim to be.</em></p>
+        <p class="truth-line"><em>There is always only one truth!</em></p>
+      </div>
+    </div>
+
+    <!-- ACT 0 -->
+    <section class="act" id="act-0" data-act="0">
+      <div class="act-header">
+        <span class="act-label">Act 0</span>
+        <h2>The Prologue</h2>
+      </div>
+
+      <p>It was the last two periods of the day, no lessons, no notes, and no reason to keep our voices down. Around us, the rest of the classroom drifted into their own clusters: chatting, playing board games, or sleeping until the bell rang, completely oblivious to the war about to break out around a single table.</p>
+      <p>Six of us didn't even bother leaving our usual seats. Stone stayed anchored near the center of the bottom row, shuffling the thin deck with practiced ease. I was quite proud of him, someone who used to hesitate even to speak, now stepping up as the board's Game Master. Grace sat on his right, arms crossed as usual. He gave off a cool-dude vibe, and honestly, he kind of was. The girls sat opposite them, with Sun now joining the game as a newcomer after watching her sister, Cash, play the two earlier rounds. I took the far-right seat on the bottom end, settling beside my best buddy, Week, quiet and cold, barely offering a word until it absolutely mattered.</p>
+      <p>From this corner, I had a pretty clean line of sight down the entire table, almost. Around the far left sat Courage, resting his chin on his palm, the sharpest player across from me despite his playtime being nowhere near mine, with South squeezed right between him and Page. Page, Scent, and Jade were the girl trio I loved messing with. Scent, on the other hand, always looked at me like she wanted to shoot lasers from her eyes, beaming me down until I was obliterated into oblivion. I mean, that's fair, I also wanted to laser her ass until it was nothing but ash. As a joke, though.</p>
+      <p>"Since Sun is actually new here, let me explain a bit, alright?" Stone said. "This game takes place in a fictional world, branching off from Detective Conan. We're on a cruise ship celebrating Halloween, so everyone wears disguises. Using that as cover, the Black Organization blended in, intending to get rid of Kudo Shinichi once and for all. Naturally, the detectives know what they're up to, and a war broke out between them and the Men in Black. The Men in Black's objective is to kill Kudo Shinichi, while the detectives have to figure out who Gin is and capture him in the morning."</p>
+      <p>We knew the setting by heart, and the roles too. This time, the detectives had Kudo Shinichi, who could investigate one person each night to see whether they belonged to the Black Organization; Mori Ran, who knew Shinichi's identity and could protect one person each night, just never the same person two nights in a row; Mori Kogoro, immune to being voted out once by revealing his role; Suzuki Sonoko, a normal civilian with no special ability; Hiroshi Agasa, who also knew who Shinichi was; Akai Shuichi, holding the single-use Silver Bullet to shoot one person at night; and Amuro Tooru, who could sacrifice himself to save the Black Organization's target.</p>
+      <p>On the other side, the Men in Black had three cards in the dark: Gin, who could reveal himself whenever he was in danger to shoot one player; Vermouth, who could disguise herself as the last person who died the previous night and borrow their role for one night and one day; and a Hired Assassin, who had no extra abilities beyond working for the Organization.</p>
+      <p>My own card slid across the table. I lifted one corner, glanced at the name printed beneath the mask, and set it back down without letting a single muscle in my face twitch. Next to me, Week's face remained completely emotionless as he checked his. He did that every time, quiet and reserved. If anyone judged him solely by how little he spoke each round, they'd never realize how closely he was watching everyone else. Across the table, Scent caught me looking. Her face immediately wrinkled, eyebrows shooting up as she glared right back.</p>
+      <p>"The hell are you looking at?" she asked.</p>
+      <p>"How dumb you look right now, obviously," I replied in my usual tone. This happened daily, so nobody bothered questioning our rivalry anymore; it was practically a tradition at this point.</p>
+
+      <figure class="illustration">
+        <div class="img-frame">
+          <img src="images/01-scent-vs-protagonist.jpg" alt="Scent vs. protagonist" onerror="handleImgError(this)">
+          <div class="img-placeholder">
+            Illustration 1: <strong>Scent vs. protagonist</strong><br>
+            Place your image at <code>images/01-scent-vs-protagonist.jpg</code>
+          </div>
+        </div>
+        <figcaption>Scent vs. protagonist — a daily tradition at the back table.</figcaption>
+      </figure>
+
+      <p>Down the table, Grace leaned back in his chair, his card already face-down again. Calm, almost unreadable. Out of everyone here, he was the one I least wanted to underestimate. Courage too, he was dangerous with how sharp his mind was, so I had to pay close attention to both of them. Meanwhile, Jade, the kindest, warmest, and gentlest of the group, let out an annoyed sigh at getting a shitty card. But hey, I can't blame her; reasonable reaction, to be honest. Other than that, everyone else stayed completely in character as they checked their roles.</p>
+      <p>"Everyone, it's time for bed," Stone said, breaking the silence. "You've all been drugged into a slumber..."</p>
+      <p>Never thought he'd actually commit to the flavor text like that, but hey, some improvement, at least.</p>
+      <p>And with that, our night began, and ended in a flash.</p>
+    </section>
+
+    <div class="divider">• • •</div>
+
+    <!-- ACT 1 -->
+    <section class="act" id="act-1" data-act="1">
+      <div class="act-header">
+        <span class="act-label">Act 1</span>
+        <h2>Expected Death</h2>
+      </div>
+
+      <p>"Good morning, everyone," Stone sang out with far too much enthusiasm. "Night one is over, and sadly, one of us didn’t make it. Jade is dead."</p>
+      <p>Groans rolled around the table, except from Jade, who slumped forward with her forehead on the wood.</p>
+      <p>"The role isn’t even that bad, why meeeee?" Jade whined. "I didn’t even get a choice to save anyone when it’s literally my own name on the chopping block."</p>
+      <p>A few people chuckled it off as Day One bad luck, though her phrasing lingered in my head for a second. She slid her card toward the graveyard corner and pulled her chair back.</p>
+
+      <figure class="illustration">
+        <div class="img-frame">
+          <img src="images/02-jade-card.jpg" alt="Jade accepting her fate, handing Stone the card" onerror="handleImgError(this)">
+          <div class="img-placeholder">
+            Illustration 2: <strong>Jade accepting her fate, handing Stone the card</strong><br>
+            Place your image at <code>images/02-jade-card.jpg</code>
+          </div>
+        </div>
+        <figcaption>Jade accepting her fate, handing Stone the card.</figcaption>
+      </figure>
+
+      <p>"Three minutes on the clock," Stone said, tapping the deck. "Start talking."</p>
+      <p>"It’s him," Scent said, slamming her palms onto the table. "Vote him out right now. Better safe than sorry."</p>
+      <p>"Here we go again," I sighed. "Night one barely ended and you’re already running me off the ship? I’m just a poor, innocent civilian, at least..." I said sarcastically with puppy eyes.</p>
+      <p>"Cut the act, jackass," Scent shot back. "Look at him, sitting there all calm while Jade’s dead. Definitely suspicious."</p>
+      <p>Grace cut in. "It’s day one, and yelling doesn’t prove anything," he continued with a low, unhurried voice. "Instincts are fine, but throwing someone out the window just because they’re loud or quiet is us doing THEIR job."</p>
+      <p>"Why thank you," I said. "Finally, someone with a working brain."</p>
+      <p>"Shut up, don’t flatter him, and my brain works," Scent snapped.</p>
+      <p>"Actually, Grace is right," South jumped in. "And Scent, remember last round? You pushed the exact same 'better safe than sorry' speech when you were the one lying." Right after speaking, South’s eyes flicked toward Courage for a fraction of a second, almost like checking approval. Courage didn’t budge, just tracked the circle.</p>
+      <p>She protested "That was a different game! I’m just going off instinct here!"</p>
+      <p>Then, Page joined the discussion. "She does always go off instinct...Still, I agree with her on one thing. He’s way too relaxed. I don’t like it." Her gaze brushed the left end of the table before snapping back to me. Beside me, Week hadn’t spoken once; his eyes dipped briefly toward Scent’s hand on the wood, then returned to center.</p>
+      <p>"I don’t know... voting someone out on the first day feels kind of mean," Cash said. "What if we just skip?"</p>
+      <p>"Wait, we can skip?" Sun blinked. "Why did Scent go from accusing him to everyone looking at her?"</p>
+      <p>"Because this table turns fast," I replied. "Scent has zero proof, she’s just loud. Leave her alone and she’ll keep yelling until a detective dies."</p>
+      <p>"You literally just hate me!" Scent shouted.</p>
+      <p>"Don’t say it like you don’t hate me too!" I shot back.</p>
+      <p>Well, Stone announced. "Vote time!" stopped everyone in their tracks and the voting segment began.</p>
+      <p>Scent and Page pointed at me, obviously. Cash and Sun threw up skips; I skipped too, treating Scent’s shot as background noise. South, Courage, Grace, and Week tipped the scale.</p>
+      <p>Final result was revealed to be four on Scent, three skips, two on me.</p>
+
+      <figure class="illustration">
+        <div class="img-frame">
+          <img src="images/03-scent-backfired.jpg" alt="Scent's accusation and backfired" onerror="handleImgError(this)">
+          <div class="img-placeholder">
+            Illustration 3: <strong>Scent's accusation and backfired</strong><br>
+            Place your image at <code>images/03-scent-backfired.jpg</code>
+          </div>
+        </div>
+        <figcaption>Scent's accusation — and how quickly it backfired.</figcaption>
+      </figure>
+
+      <p>"Looks like Scent is walking the plank," Stone grinned.</p>
+      <p>"You’re all going to regret this," Scent declared. "Especially you. Wait till I see everyone’s cards, I’m going to haunt this whole table."</p>
+      <p>"Welcome to the dead club," Jade reassures. "At least you get to watch them lose their minds from here." Funnily enough, I would have gotten three instead of two if Jade managed to survive the first night.</p>
+      <p>Turning my head, I caught Week’s eye for half a second, no nod, no grin, just mutual understanding, before Stone called the table down. Since when did we can telepath?</p>
+      <p>"Here comes the slumber! Heads down, everyone..."</p>
+    </section>
+
+    <div class="divider">• • •</div>
+
+    <!-- ACT 2 -->
+    <section class="act" id="act-2" data-act="2">
+      <div class="act-header">
+        <span class="act-label">Act 2</span>
+        <h2>Quiet Night</h2>
+      </div>
+
+      <p>"Hello everynyan~" Stone sang out. "Fortunately, nobody died last night! Three minutes begin."</p>
+      <p>Surprised murmurs rippled across the desks. At the far end, South let out a tiny breath, shoulders dropping as he glanced at Courage and quickly looked away.</p>
+      <p>No body meant a protection landed or a target was saved. Normally, I set the pace early and fade back to watch who gets impatient; this time I stayed quiet from the start, letting the classroom’s background noise blur while I sorted who was actually steering the room.</p>
+      <p>"Wait," Page said. "If nobody died, the killers must have missed. And you’ve been awfully quiet since yesterday ended."</p>
+      <p>"Yeah, it’s obviously him, get his ass, Page!" Scent crowed from the graveyard. I could see Jade holding back her laugh, being supportive. Ghost buddies, no surprised.</p>
+      <p>"Me again?" I asked. "Second day in a row, Page."</p>
+      <p>"I’m just saying," Page insisted. "You talked a ton yesterday, then went dead silent the second nobody died. That’s kinda sussy."</p>
+
+      <figure class="illustration">
+        <div class="img-frame">
+          <img src="images/04-page-instincts.jpg" alt="Page still believed the protagonist is one of the Men in Black based off instincts" onerror="handleImgError(this)">
+          <div class="img-placeholder">
+            Illustration 4: <strong>Page still believed the protagonist is one of the Men in Black based off instincts</strong><br>
+            Place your image at <code>images/04-page-instincts.jpg</code>
+          </div>
+        </div>
+        <figcaption>Page, locked in on pure instinct.</figcaption>
+      </figure>
+
+      <p>"I’m thinking," I replied calmly. "Well I would have stayed quiet yesterday too if Scent had shut her mouth. With no proof, you’re guessing off vibes, the same thing that got Scent booted five minutes ago."</p>
+      <p>Scent mouthed "Asshole" and glared at me, sending some creeps down my spine. Week, deadpan as ever, slid a stray pen a few inches out of her reach.</p>
+      <p>"Hey, that’s my pen..." Scent muttered, Week ended up handing it back under the pressure of that stare.</p>
+      <p>Cash broke the silence, asking "But hey... if we skip again, aren’t we just giving the killers another free night to aim?"</p>
+
+      <figure class="illustration">
+        <div class="img-frame">
+          <img src="images/05-cash-skipping.jpg" alt="Cash asked whether skipping is a good choice" onerror="handleImgError(this)">
+          <div class="img-placeholder">
+            Illustration 5: <strong>Cash asked whether skipping is a good choice</strong><br>
+            Place your image at <code>images/05-cash-skipping.jpg</code>
+          </div>
+        </div>
+        <figcaption>Cash wondered if skipping twice was handing them a free night.</figcaption>
+      </figure>
+
+      <p>"Yeah, is skipping twice even smart?" Sun wondered. "Feels like we’re stalling until someone drops."</p>
+      <p>"Better to stall than shoot blindly," Courage said. "If we don’t have a real lead, throwing someone out right now just helps the other side."</p>
+      <p>A moment earlier, Courage had given Grace the smallest tilt of his chin. Grace’s face didn’t move.</p>
+      <p>"Page is right to watch the quiet ones, and Courage is right too," Grace said. "Nothing really happened last night, so we’re flying blind. Someone at this table is running out of patience, though. We’ll see who blinks first."</p>
+      <p>His gaze lingered on Week.</p>
+      <p>"Exactly," I said. "No clues, no leads, and we will just waste a vote just because we’re bored and throwing darts in the dark."</p>
+      <p>Page pursed her lips, unconvinced but lacking leverage. I could tell that she wanted to prove something, yet whatever her role was, kept her unable to do so. Ultimately, skips swept the table again.</p>
+      <p>As everyone lowered their heads, Week leaned in just enough that only I heard him.</p>
+      <p>"Courage and South," he murmured. "They’ve been whispering the whole round."</p>
+
+      <figure class="illustration">
+        <div class="img-frame">
+          <img src="images/06-week-whispers.jpg" alt="Week's whispers" onerror="handleImgError(this)">
+          <div class="img-placeholder">
+            Illustration 6: <strong>Week's whispers</strong><br>
+            Place your image at <code>images/06-week-whispers.jpg</code>
+          </div>
+        </div>
+        <figcaption>Week's quiet warning before lights out.</figcaption>
+      </figure>
+
+      <p>I nodded once, lightly. "Interesting, why are they suddenly this close?"</p>
+      <p>As I thought to myself, Stone once again, with his humor, announced that "Night falls, heads down. A mimir..."</p>
+      <p>As I kept my mind busy with thought, I realized this night was going to be different... then a gun shot was heard in a distant.</p>
+    </section>
+
+    <div class="divider">• • •</div>
+
+    <!-- ACT 3 -->
+    <section class="act" id="act-3" data-act="3">
+      <div class="act-header">
+        <span class="act-label">Act 3</span>
+        <h2>The Standoff</h2>
+      </div>
+
+      <p>"Wakey, wakey, everybody," Stone said, his voice heavier, still rhythmic. "Two bodies were found: Grace and Week are both dead."</p>
+      <p>For a second, nobody breathed. Then the table exploded, sort of...</p>
+      <p>"Grace and Week, huh... That are two down..." South said. "Therefore, Akai Shuichi must’ve fired the Silver Bullet!"</p>
+      <p>Well, common sense, dumbass.</p>
+      <p>From the graveyard, Scent and Jade couldn't say a word, so their faces did all the talking. Scent slumped back in her chair, clapping both hands over her mouth as her shoulders shook with silent laughter. Beside her, Jade's eyes went wide as saucers, darting between the newly eliminated Week and the living players like she was watching a train wreck in slow motion.</p>
+      <p>However, I did have another thought actually. They both might have had a sheriff standoff, the western kind of duel that came out to be a draw, both died. I liked to imagine that way, though there wasn't too many ways to prove whether it happened or not.</p>
+
+      <figure class="illustration">
+        <div class="img-frame">
+          <img src="images/7.week-n-graces-standoff.jpg" alt="Week and Grace's standoff" onerror="handleImgError(this)">
+          <div class="img-placeholder">
+            Illustration 7: <strong>Week and Grace's standoff</strong><br>
+            Place your image at <code>images/7.week-n-graces-standoff.jpg</code>
+          </div>
+        </div>
+        <figcaption>Week and Grace's standoff.</figcaption>
+      </figure>
+
+      <p>Week slid his card toward the center without blinking; Grace did the same, both leaning back with crossed arms like they had front-row seats at the cinema watching Avenger Doomsday. Nonetheless, there was six remaining. Cash and Sun traded panicked looks, realizing there was fewer places to hide and they could be the next target.</p>
+      <p>I turned my head toward Week, feeling the loss of an ally. He didn't even blink, just leaned back, slid his card face-down toward the center, and stayed completely silent, which only made Scent grin harder behind her hands. Beside him, Grace slid his own card over with that same unbothered calm, neither of them looked salty at all, just leaned back with their arms crossed like they were front-row for a one-of-a-kind soccer match.</p>
+      <p>Two gone in one night. The board had just shrank in half. I kept my expression blank while racing through the remaining seats. Across the table, Cash and Sun traded wide-eyed, panicked glances, finally realizing how little room was left to hide. Behind us, the rest of the classroom carried on completely oblivious, laughing and chatting like a murder mystery wasn't hitting its climax in the corner.</p>
+      <p>Then, down at the far-left end, South stood up.</p>
+      <p>"Enough of this," South said, his voice ringing with hasty certainty. He slapped his token onto the wood. "I'm Kudo Shinichi."</p>
+      <p>Every head snapped toward him. Obviously, it was a bold claim after all.</p>
+      <p>In the graveyard, Jade clapped a hand over her forehead and dropped her chin to the table, while Scent practically vibrated in her seat, biting the inside of her cheek so hard she looked ready to pop. Disbelief gave way to knowing, thoughtful nods.</p>
+      <p>"I investigated last night," South declared, pointing straight down the table at me. "He's Men in Black. Vote him out right now."</p>
+      <p>Silence hit our corner of the room, cutting straight through the chatter behind us.</p>
+      <p>Wait a second.</p>
+      <p>I stared down at South. Hasty. Cooperative. Always willing to throw himself in front of the right person. Would the real Shinichi blurt it out like that, or was he betting everything on one final bluff? We couldn't know yet. Still, the game hadn't ended, so GIN had to be alive, and if I'd counted right, one or two members of the Men in Black were already gone.</p>
+      <p>Nonetheless, if I stayed quiet, I'd be leaving next. Time to see who actually blinked.</p>
+      <p>I pushed my chair back and stood up slowly. No rush or raised voice. I looked South dead in the eye across the table before letting my gaze drift one seat over, toward Courage.</p>
+      <p>"I couldn't believe you would do this," I said calmly. "Fine then. I'm Kudo Shinichi."</p>
+
+      <figure class="illustration">
+        <div class="img-frame">
+          <img src="images/protag-vs-south.jpg" alt="Detective's Standoff" onerror="handleImgError(this)">
+          <div class="img-placeholder">
+            Illustration 8: <strong>Detective's Standoff</strong><br>
+            Place your image at <code>images/protag-vs-south.jpg</code>
+          </div>
+        </div>
+        <figcaption>Detective's Standoff.</figcaption>
+      </figure>
+
+      <p>Out of the corner of my eye, Scent froze completely, eyes wide in genuine disbelief, before burying her face behind both hands. Beside her, Jade choked on a silent laugh, shoulders bouncing. Even Grace raised a single, impressed eyebrow, while Week leaned in a fraction, both of them completely locked into the standoff now.</p>
+      <p>To be fair, two Shinichi claims at once meant someone was taking a massive risk just to attack, or survive.</p>
+      <p>"What?" Page blurted, nearly rising from her chair. Her eyes locked onto me with a sharp, unmistakable certainty. "Are you actually serious right now? Stop listening to him, he's literally making this up!"</p>
+      <p>"No way," South doubled down. "You're definitely lying!"</p>
+      <p>"Maybe, who knows." I shrugged. "But before everyone decides who's lying, let's actually think about what just happened. South claims he investigated me, so naturally everyone's first instinct is to vote me. It's fine, because that's what I'd do too honestly, if I believed him."</p>
+      <p>I swept a hand toward the far-left end. "I know you, South. We've been through this before. In an older game, we pulled a similar trick when we trusted each other, so seeing you throw this out isn't out of nowhere. Only... if you really trusted Courage enough to back him up, why are you the one standing here?"</p>
+      <p>South blinked. "Because... I trusted him..?"</p>
+      <p>"I know," I nodded. "And that's what worries me. You've barely said a word, Courage, yet every time South speaks, you let him take the risk. Either South is protecting you, or you're hiding behind him. The smartest player rarely speaks first, they say. He lets someone else test the water, and stays standing when they fall. Truly a villainous move."</p>
+      <p>From the sidelines, Jade peeked through her fingers, eyes wide as she flicked between Courage and the two sisters.</p>
+      <p>Across the table, Courage didn't panic. Instead, he sat up straighter, folded his hands neatly on the wood, and looked around the circle with a calm, sharp gaze. I was impressed, really.</p>
+      <p>"Alright, stop and actually listen to what he's doing," Courage said, his voice steady. "He's distracting you with mind games because he has zero proof. Look at the facts: two people just died, and I haven't accused a single person this whole game. If I were really running the show from the shadows, why on earth would I stay quiet until the very end? I've been watching to see who slips up, and right now, he's the one counter-claiming a role out of pure desperation."</p>
+      <p>He glanced briefly toward Page, who gave a tight nod in return, her arms still crossed over her chest. "He's talking circles around you," Page added sharply, pointing at me. "Don't let him flip this just because he sounds confident."</p>
+      <p>"And notice how he didn't even bother answering South's accusation," Courage continued, pointing straight at me. "He didn't give you an investigation result. He didn't tell you who he checked. He just turned around, pointed at me, and prayed you'd forget he's the one on the chopping block."</p>
+      <p>A brief hush fell over the table. Even I had to admit, it was a clean counter.</p>
+      <p>"Oh, you want my results?" I replied smoothly, resting my hands on the edge of the table. "Fine. We've had enough time to check four people, so I'll put all of them on the table right now."</p>
+      <p>I held up one finger. "First, I checked Scent. Came back Men in Black. Look how that worked out, we already got her out."</p>
+      <p>From the graveyard, Scent's jaw dropped completely. She stared at me in pure, speechless betrayal, narrowing her eyebrows so close they could've kissed, and mouthing something definitely not school-appropriate while Jade nearly fell out of her chair trying to hold in her laugh.</p>
+      <p>I raised two more fingers, turning cleanly toward the sisters. "Next, I checked Cash and Sun. Both clean. That's the whole reason I already knew neither of you two was the problem."</p>
+      <p>Across from me, Cash and Sun blinked in unison, sitting up straighter, suddenly looking a whole lot more inclined to hear me out.</p>
+      <p>Finally, I lowered my hand and pointed straight down the table. "And last? I checked Courage. Came back Black Organization."</p>
+
+      <figure class="illustration">
+        <div class="img-frame">
+          <img src="images/protagonists-defend.jpg" alt="True Investigation (?)" onerror="handleImgError(this)">
+          <div class="img-placeholder">
+            Illustration 9: <strong>True Investigation (?)</strong><br>
+            Place your image at <code>images/protagonists-defend.jpg</code>
+          </div>
+        </div>
+        <figcaption>True Investigation (?).</figcaption>
+      </figure>
+
+      <p>Silence snapped back across our corner of the room.</p>
+      <p>"Solid lie," Courage said sharply, though a flicker of tension finally tightened his jaw. "Notice how convenient that list is? You named someone who's already dead, buttered up the two newest players, and then slapped my name on the end."</p>
+      <p>"Convenient, or literally what happened," I shot back calmly. "And let's be honest, Courage: you're not exactly known for playing straight either, are you?"</p>
+      <p>I kept my gaze locked on Cash and Sun, my voice light, almost conversational, like I was just reminding them of an inside joke.</p>
+      <p>"You three are from the same group, aren't you?" I said, gesturing lightly toward Courage. "You already know how much mischief this guy loves to pull. When he gets a chance to mess with the whole table, he doesn't just sit back and be quiet for no reason, and he definitely knows how to sound completely logical while leading you straight off a cliff."</p>
+      <p>Out of the corner of my eye, I caught Cash exchange a quick, uneasy glance with Sun. Suddenly, they weren't just listening, they were replaying every round they'd ever lost to him, not just in this game.</p>
+      <p>"Wait, that's completely irrelevant!" Courage protested, his composed front finally cracking a fraction as he glanced between the two sisters. "We're talking about this game! I didn't claim Shinichi, South did! And Page is sitting right there looking at him like she knows he's full of it!"</p>
+      <p>"Hold on!" Page snapped, leaning forward with a frown. "Why is nobody actually listening to me? I know he's lying, stop falling for his stupid smooth-talking!"</p>
+      <p>"That's exactly the point," I cut in smoothly, leaning both hands onto the wood. "You didn't have to claim it, Courage. You're way too smart to put a target on your own back when you already have someone else willing to jump in front of the bullet for you. South takes the heat, everyone looks at me, and you walk out of this round completely untouched."</p>
+      <p>"Stop twisting it!" Courage snapped, looking straight at Cash and Sun. "Think about the math! If I were really pulling the strings, why would I let him tie me to South right now instead of just voting him out and ending this?"</p>
+      <p>Suddenly, his eyes widened half a second later, so did I. Something didn't add up, and we both knew. But before both of us even had the chance to say anything, Stone interrupted. "Discussion over! Prepare to vote."</p>
+      <p>Everyone froze, unable to speak, while Grace let out one quiet, genuine huff of amusement from the graveyard.</p>
+
+      <figure class="illustration">
+        <div class="img-frame">
+          <img src="images/somethings-wrong.jpg" alt="Detectives' late Realization" onerror="handleImgError(this)">
+          <div class="img-placeholder">
+            Illustration 10: <strong>Detectives' late Realization</strong><br>
+            Place your image at <code>images/somethings-wrong.jpg</code>
+          </div>
+        </div>
+        <figcaption>Detectives' late Realization.</figcaption>
+      </figure>
+
+      <p>Cash slowly turned to Sun, whispering under her breath. "Okay, wait... he actually does pull stuff like this."</p>
+      <p>"I don't even know who to believe anymore," Sun muttered back, eyeing both ends of the table. "Let's just tie it."</p>
+      <p>Hands rose, one by one, tense and locked.</p>
+      <p>South pointed straight at me. Page followed him instantly, her eyes never leaving mine, completely convinced she had me cornered. Courage raised his hand toward me without hesitation.</p>
+      <p>Then, across the table, Cash slowly lifted her arm, and pointed right at Courage. A heartbeat later, Sun followed suit, raising her hand right beside her sister's. I locked mine in last, completing the line.</p>
+      <p>Three votes on Courage, three votes on me.</p>
+      <p>A 3–3 tie. Nobody moved. Nobody smiled. The game simply refused to end.</p>
+      <p>I kept my face expressionless, but my heart skipped a beat as the danger had mostly gone.</p>
+      <p>"Night falls again," Stone announced, sweeping his gaze across the six remaining survivors. "Heads down everybody..."</p>
+      <p>Something tells me this is the last night.</p>
+    </section>
+
+    <div class="divider">• • •</div>
+
+    <!-- ACT 3.5 / SUBSECTION: CHARACTER GUESSING CARDS -->
+    <section class="act act-subsection" id="act-3-cards">
+      <div class="act-header">
+        <span class="act-label">Act 3 · Intermission</span>
+        <h2>Cards on the Table (Skippable)</h2>
+      </div>
+      <p style="font-family: 'Inter', sans-serif; font-size: 0.88rem; color: var(--text-muted); text-align: center; margin-bottom: 1rem;">
+        Before Act 4 drops, make your guesses right on each player's card. Your picks save automatically in your browser.
+      </p>
+      <div class="skip-bar">
+        <a href="#act-4" class="btn">Skip to Act 4 →</a>
+      </div>
+      <div class="cards-board" id="cards-board"></div>
+      <div class="lock-bar">
+        <button class="btn btn-lock" id="lock-guesses-btn" type="button">Lock Guesses</button>
+        <button class="btn" id="unlock-guesses-btn" type="button" style="display:none;">Unlock to Edit</button>
+        <span class="lock-status-badge" id="lock-status-badge">Locked</span>
+      </div>
+    </section>
+
+    <div class="divider">• • •</div>
+
+    <!-- ACT 4 -->
+    <section class="act" id="act-4" data-act="4">
+      <div class="act-header">
+        <span class="act-label">Act 4</span>
+        <h2>The Final Night</h2>
+      </div>
+      <div class="coming-soon-box">
+        <strong>Coming Soon</strong>
+        Act 4 hasn't dropped yet. Check back after the final night.
+      </div>
+    </section>
+
+    <div class="divider">• • •</div>
+
+    <!-- EPILOGUE (Released alongside Act 4) -->
+    <section class="act" id="epilogue" data-act="5">
+      <div class="act-header">
+        <span class="act-label">Epilogue</span>
+        <h2>Curtain Call</h2>
+      </div>
+      <div class="coming-soon-box" id="epilogue-placeholder">
+        <strong>Locked Until Act 4</strong>
+        Lock your guesses above. Once Act 4 finishes and the true roles are revealed, your score and flip cards will appear here.
+      </div>
+      <div id="epilogue-results-panel" style="display:none;">
+        <div class="epilogue-score-bar">
+          <span class="score-pill right" id="score-right">Right: 0</span>
+          <span class="score-pill wrong" id="score-wrong">Wrong: 0</span>
+        </div>
+        <p style="font-family: 'Inter', sans-serif; font-size: 0.84rem; color: var(--text-muted); text-align: center; margin-bottom: 0.75rem;">
+          Wrong guesses are highlighted in red — click any red card to flip it and reveal the true role.
+        </p>
+        <div class="epilogue-results-grid" id="epilogue-results-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Murders on Halloween Night at Sea · Custom Light Novel Reader
+  </footer>
+
+  <!-- Spoiler-Free Role Roster Modal -->
+  <div class="modal-backdrop" id="roles-modal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-labelledby="roles-title">
+      <div class="modal-header">
+        <h3 id="roles-title">Role Roster (Spoiler-Free)</h3>
+        <button class="btn" id="close-roles" type="button">Close</button>
+      </div>
+      <div class="role-group">
+        <h4>Detectives (7 Cards)</h4>
+        <ul class="role-list">
+          <li><strong>Kudo Shinichi:</strong> Investigates one player each night to learn if they belong to the Black Organization.</li>
+          <li><strong>Mori Ran:</strong> Knows Shinichi's identity; protects one player each night (never the same person two nights in a row).</li>
+          <li><strong>Mori Kogoro:</strong> Immune to being voted out once by revealing his role.</li>
+          <li><strong>Suzuki Sonoko:</strong> Normal civilian with no special ability.</li>
+          <li><strong>Hiroshi Agasa:</strong> Knows who Shinichi is.</li>
+          <li><strong>Akai Shuichi:</strong> Holds the single-use Silver Bullet to shoot one player at night.</li>
+          <li><strong>Amuro Tooru:</strong> Can sacrifice himself to save the Black Organization's target.</li>
+        </ul>
+      </div>
+      <div class="role-group">
+        <h4>Men in Black (3 Cards)</h4>
+        <ul class="role-list">
+          <li><strong>Gin:</strong> Can reveal himself whenever he is in danger to shoot one player.</li>
+          <li><strong>Vermouth:</strong> Disguises as the last person who died the previous night and borrows their role for one night and one day.</li>
+          <li><strong>Hired Assassin:</strong> No extra ability beyond working for the Organization.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Annoying Fake Captcha / Confirm Modal -->
+  <div class="modal-backdrop" id="captcha-modal" aria-hidden="true">
+    <div class="modal captcha-box" role="dialog" aria-labelledby="captcha-title">
+      <div class="modal-header">
+        <h3 id="captcha-title">Security Check</h3>
+        <button class="btn" id="close-captcha" type="button">Cancel</button>
+      </div>
+      <p style="font-size: 0.86rem; color: var(--text-muted); margin-bottom: 0.6rem;" id="captcha-prompt">
+        Are you sure you want to sort this player? Select all squares containing <strong>SUSPICIOUS VIBES</strong>.
+      </p>
+      <div class="captcha-grid" id="captcha-grid"></div>
+      <div class="captcha-msg" id="captcha-msg"></div>
+      <button class="btn" id="verify-captcha" type="button">Verify & Apply</button>
+    </div>
+  </div>
+
+  <!-- Image Lightbox -->
+  <div id="lightbox">
+    <img id="lightbox-img" src="" alt="Full-size illustration">
+  </div>
+
+  <script>
+    const PLAYERS = [
+      { id: 'protagonist', name: 'Protagonist (You)', seat: 'Far Right', deadAtAct: null },
+      { id: 'week', name: 'Week', seat: 'Bottom Right', deadAtAct: 3 },
+      { id: 'stone', name: 'Stone (GM)', seat: 'Bottom Center', deadAtAct: null },
+      { id: 'grace', name: 'Grace', seat: 'Bottom Left-Center', deadAtAct: 3 },
+      { id: 'cash', name: 'Cash', seat: 'Top Right', deadAtAct: null },
+      { id: 'sun', name: 'Sun', seat: 'Top Right-Mid', deadAtAct: null },
+      { id: 'page', name: 'Page', seat: 'Top Mid', deadAtAct: null },
+      { id: 'scent', name: 'Scent', seat: 'Top Left-Mid', deadAtAct: 1 },
+      { id: 'jade', name: 'Jade', seat: 'Top Left', deadAtAct: 1 },
+      { id: 'south', name: 'South', seat: 'Far Left-In', deadAtAct: null },
+      { id: 'courage', name: 'Courage', seat: 'Far Left', deadAtAct: null }
+    ];
+
+
+
+    // Annoying multi-confirm + fake captcha flow
+    const captchaModal = document.getElementById('captcha-modal');
+    const captchaGrid = document.getElementById('captcha-grid');
+    const captchaPrompt = document.getElementById('captcha-prompt');
+    const captchaMsg = document.getElementById('captcha-msg');
+    let pendingCheck = null;
+
+    const CAPTCHA_TILES = [
+      'Scent glare', 'Blank pen', 'Skip vote',
+      'Shinichi bluff', 'Cool arms', 'Quiet Week',
+      '3-3 tie', 'Silver bullet', 'A mimir'
+    ];
+
+    function buildCaptchaTiles() {
+      captchaGrid.innerHTML = '';
+      CAPTCHA_TILES.forEach((label, idx) => {
+        const tile = document.createElement('div');
+        tile.className = 'captcha-tile';
+        tile.dataset.idx = idx;
+        tile.textContent = label;
+        tile.addEventListener('click', () => tile.classList.toggle('selected'));
+        captchaGrid.appendChild(tile);
+      });
+    }
+
+    function startAnnoyingCheck(pid, chosenSide) {
+      const player = PLAYERS.find(p => p.id === pid);
+      pendingCheck = { pid, chosenSide, step: 0, name: player ? player.name : pid };
+      captchaMsg.textContent = '';
+      buildCaptchaTiles();
+      captchaPrompt.innerHTML = `Are you sure you want to sort <strong>${pendingCheck.name}</strong>? Select all squares containing <strong>SUSPICIOUS VIBES</strong>.`;
+      captchaModal.classList.add('open');
+      captchaModal.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeCaptcha() {
+      captchaModal.classList.remove('open');
+      captchaModal.setAttribute('aria-hidden', 'true');
+      pendingCheck = null;
+    }
+
+    document.getElementById('close-captcha').addEventListener('click', closeCaptcha);
+    captchaModal.addEventListener('click', (e) => { if (e.target === captchaModal) closeCaptcha(); });
+
+    document.getElementById('verify-captcha').addEventListener('click', () => {
+      if (!pendingCheck) return;
+      const selectedCount = captchaGrid.querySelectorAll('.captcha-tile.selected').length;
+      pendingCheck.step += 1;
+
+      if (pendingCheck.step === 1) {
+        captchaMsg.textContent = 'Are you really sure? Because Page still has doubts.';
+        buildCaptchaTiles();
+        return;
+      }
+      if (pendingCheck.step === 2) {
+        captchaMsg.textContent = 'Are you 100% sure, no backsies? Hint: everyone is lying.';
+        buildCaptchaTiles();
+        return;
+      }
+      if (selectedCount < 2) {
+        captchaMsg.textContent = 'Captcha failed: not enough suspicious squares selected. Try again.';
+        buildCaptchaTiles();
+        return;
+      }
+
+      playerSides[pendingCheck.pid] = pendingCheck.chosenSide;
+      closeCaptcha();
+      });
+
+    // Build 11 Character Guessing Cards (3x3 + Cash & Sun centered as 10 & 11)
+    // Order:
+    // Row 1 (1,2,3): Week, Protagonist, Scent
+    // Row 2 (4,5,6): Grace, Stone (GM, no guess box), Page
+    // Row 3 (7,8,9): Jade, Courage (opposite Protagonist), South
+    // Row 4 (10,11): Cash, Sun
+    const CARD_ORDER = [
+      { id: 'week', name: 'Week', status: 'Eliminated', img: 'images/cards/week.png' },
+      { id: 'protagonist', name: 'Protagonist', status: 'Alive', img: 'images/cards/protagonist.png' },
+      { id: 'scent', name: 'Scent', status: 'Eliminated', img: 'images/cards/scent.png' },
+      { id: 'grace', name: 'Grace', status: 'Eliminated', img: 'images/cards/grace.png' },
+      { id: 'stone', name: 'Stone', status: 'GM', img: 'images/cards/stone.png', isGM: true },
+      { id: 'page', name: 'Page', status: 'Alive', img: 'images/cards/page.png' },
+      { id: 'jade', name: 'Jade', status: 'Eliminated', img: 'images/cards/jade.png' },
+      { id: 'courage', name: 'Courage', status: 'Alive', img: 'images/cards/courage.png' },
+      { id: 'south', name: 'South', status: 'Alive', img: 'images/cards/south.png' },
+      { id: 'cash', name: 'Cash', status: 'Alive', img: 'images/cards/cash.png', posClass: 'bottom-left' },
+      { id: 'sun', name: 'Sun', status: 'Alive', img: 'images/cards/sun.png', posClass: 'bottom-right' }
+    ];
+
+    const ROLE_OPTIONS_HTML = `
+      <option value="">Select a role...</option>
+      <optgroup label="Detectives">
+        <option value="Kudo Shinichi">Kudo Shinichi</option>
+        <option value="Mori Ran">Mori Ran</option>
+        <option value="Mori Kogoro">Mori Kogoro</option>
+        <option value="Suzuki Sonoko">Suzuki Sonoko</option>
+        <option value="Hiroshi Agasa">Hiroshi Agasa</option>
+        <option value="Akai Shuichi">Akai Shuichi</option>
+        <option value="Amuro Tooru">Amuro Tooru</option>
+      </optgroup>
+      <optgroup label="Men in Black">
+        <option value="Gin">Gin</option>
+        <option value="Vermouth">Vermouth</option>
+        <option value="Hired Assassin">Hired Assassin</option>
+      </optgroup>
+    `;
+
+    const STORAGE_KEY = 'case1340a_card_guesses';
+    const LOCK_KEY = 'case1340a_guesses_locked';
+    const savedGuesses = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    let guessesLocked = localStorage.getItem(LOCK_KEY) === 'true';
+
+    // Fill in true roles here when Act 4 is finished (and set EPILOGUE_UNLOCKED = true)
+    const EPILOGUE_UNLOCKED = false;
+    const TRUE_ROLES = {
+      week: '',
+      protagonist: '',
+      scent: '',
+      grace: '',
+      page: '',
+      jade: '',
+      courage: '',
+      south: '',
+      cash: '',
+      sun: ''
+    };
+
+    const cardsBoard = document.getElementById('cards-board');
+    const lockBtn = document.getElementById('lock-guesses-btn');
+    const unlockBtn = document.getElementById('unlock-guesses-btn');
+    const lockBadge = document.getElementById('lock-status-badge');
+
+    CARD_ORDER.forEach(p => {
+      const card = document.createElement('article');
+      const statusClass = p.status.toLowerCase();
+      card.className = 'char-card'
+        + (p.isGM ? ' is-gm' : '')
+        + (statusClass === 'eliminated' ? ' is-eliminated' : '')
+        + (p.posClass ? ' ' + p.posClass : '');
+
+      const guessBlock = p.isGM ? '' : `
+        <div class="char-guess-wrap">
+          <div class="char-guess-label">
+            <span class="label-dot"></span>
+            <span>Your guess</span>
+          </div>
+          <select class="char-guess-select" data-player="${p.id}" aria-label="Guess role for ${p.name}">
+            ${ROLE_OPTIONS_HTML}
+          </select>
+        </div>
+      `;
+
+      card.innerHTML = `
+        <div class="char-art-wrap">
+          <img src="${p.img}" alt="${p.name} illustration" onerror="handleCardImgError(this, '${p.id}')">
+          <div class="char-art-placeholder" style="display:none;">
+            <span class="ph-icon">✦</span>
+            Illustration slot<br><code>${p.img}</code>
+          </div>
+        </div>
+        <div class="char-info">
+          <div class="char-name">${p.name}</div>
+          <div class="char-row">
+            <span class="status-pill ${statusClass}">${p.status}</span>
+          </div>
+          ${guessBlock}
+        </div>
+      `;
+
+      cardsBoard.appendChild(card);
+
+      if (!p.isGM) {
+        const sel = card.querySelector('.char-guess-select');
+        if (savedGuesses[p.id]) sel.value = savedGuesses[p.id];
+        sel.addEventListener('change', (e) => {
+          savedGuesses[p.id] = e.target.value;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(savedGuesses));
+        });
+      }
+    });
+
+    function applyLockState() {
+      document.querySelectorAll('.char-guess-select').forEach(sel => {
+        sel.disabled = guessesLocked;
+      });
+      lockBtn.style.display = guessesLocked ? 'none' : 'inline-flex';
+      unlockBtn.style.display = guessesLocked ? 'inline-flex' : 'none';
+      lockBadge.classList.toggle('visible', guessesLocked);
+      renderEpilogueResults();
+    }
+
+    function renderEpilogueResults() {
+      const placeholder = document.getElementById('epilogue-placeholder');
+      const panel = document.getElementById('epilogue-results-panel');
+      const grid = document.getElementById('epilogue-results-grid');
+      if (!EPILOGUE_UNLOCKED) {
+        placeholder.style.display = 'block';
+        panel.style.display = 'none';
+        return;
+      }
+
+      placeholder.style.display = 'none';
+      panel.style.display = 'block';
+      grid.innerHTML = '';
+
+      let rightCount = 0;
+      let wrongCount = 0;
+
+      CARD_ORDER.filter(p => !p.isGM).forEach(p => {
+        const guess = savedGuesses[p.id] || 'No guess';
+        const truth = TRUE_ROLES[p.id] || 'Unknown';
+        const isRight = guess === truth;
+        if (isRight) rightCount++; else wrongCount++;
+
+        const card = document.createElement('div');
+        card.className = 'result-flip-card ' + (isRight ? 'is-right' : 'is-wrong');
+        card.innerHTML = `
+          <div class="result-flip-inner">
+            <div class="result-face result-front">
+              <div class="result-tag">${isRight ? 'Right' : 'Wrong · Tap to flip'}</div>
+              <div class="result-name">${p.name}</div>
+              <div class="result-guess">${guess}</div>
+            </div>
+            <div class="result-face result-back">
+              <div class="result-tag">True Role</div>
+              <div class="result-name">${p.name}</div>
+              <div class="result-guess">${truth}</div>
+            </div>
+          </div>
+        `;
+        if (!isRight) {
+          card.addEventListener('click', () => card.classList.toggle('flipped'));
+        }
+        grid.appendChild(card);
+      });
+
+      document.getElementById('score-right').textContent = `Right: ${rightCount}`;
+      document.getElementById('score-wrong').textContent = `Wrong: ${wrongCount}`;
+    }
+
+    lockBtn.addEventListener('click', () => {
+      guessesLocked = true;
+      localStorage.setItem(LOCK_KEY, 'true');
+      applyLockState();
+    });
+
+    unlockBtn.addEventListener('click', () => {
+      guessesLocked = false;
+      localStorage.setItem(LOCK_KEY, 'false');
+      applyLockState();
+    });
+
+    applyLockState();
+
+    function handleCardImgError(img) {
+      img.style.display = 'none';
+      const placeholder = img.nextElementSibling;
+      if (placeholder) placeholder.style.display = 'block';
+    }
+
+    function syncHeaderVisibility() {
+      // Top bar is always fixed and visible at the top.
+    }
+
+    // Scroll Progress + Act Sync
+    const actSections = Array.from(document.querySelectorAll('section.act[data-act]'));
+    const navLinks = Array.from(document.querySelectorAll('.nav-links a'));
+
+    function updateScrollState() {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      document.getElementById('progress-bar').style.width = (docHeight > 0 ? (scrollTop / docHeight) * 100 : 0) + '%';
+
+      let activeSection = actSections[0];
+      for (const sec of actSections) {
+        const headerOffset = window.innerWidth <= 768 ? 190 : 160;
+        if (sec.getBoundingClientRect().top <= headerOffset) activeSection = sec;
+      }
+      if (activeSection) {
+        const actNum = Number(activeSection.dataset.act);
+
+        const id = activeSection.id;
+        navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${id}`));
+      }
+    }
+
+    window.addEventListener('scroll', () => { updateScrollState(); syncHeaderVisibility(); });
+
+    // Theme Toggle
+    const themeBtn = document.getElementById('theme-btn');
+    themeBtn.addEventListener('click', () => {
+      document.body.classList.toggle('paper-theme');
+      themeBtn.textContent = document.body.classList.contains('paper-theme') ? 'Dark Mode' : 'Paper Mode';
+    });
+
+    // Role Roster Modal
+    const rolesModal = document.getElementById('roles-modal');
+    document.getElementById('roles-btn').addEventListener('click', () => {
+      rolesModal.classList.add('open');
+      rolesModal.setAttribute('aria-hidden', 'false');
+    });
+    document.getElementById('close-roles').addEventListener('click', () => {
+      rolesModal.classList.remove('open');
+      rolesModal.setAttribute('aria-hidden', 'true');
+    });
+    rolesModal.addEventListener('click', (e) => { if (e.target === rolesModal) rolesModal.classList.remove('open'); });
+
+    // Image Fallback + Lightbox
+    function handleImgError(img) {
+      img.style.display = 'none';
+      const placeholder = img.nextElementSibling;
+      if (placeholder) placeholder.style.display = 'block';
+    }
+
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    document.querySelectorAll('.img-frame img').forEach(img => {
+      img.addEventListener('click', () => {
+        if (img.style.display === 'none') return;
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightbox.classList.add('open');
+      });
+    });
+    lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
+
+    updateScrollState();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1585 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Án Mạng Đêm Halloween Trên Biển (Demo)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display+SC:wght@400;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f1115;
+      --surface: #171a21;
+      --surface-elevated: #1e222b;
+      --text: #e4e6eb;
+      --text-muted: #9aa0a6;
+      --accent: #d4a359;
+      --accent-soft: rgba(212, 163, 89, 0.14);
+      --crimson: #c44536;
+      --border: #2a2f3a;
+      --max-width: 720px;
+    }
+
+    body.paper-theme {
+      --bg: #f6f1e7;
+      --surface: #efe7d8;
+      --surface-elevated: #e7dcc7;
+      --text: #26221c;
+      --text-muted: #665d50;
+      --accent: #8f3d2e;
+      --accent-soft: rgba(143, 61, 46, 0.1);
+      --crimson: #9e2a2b;
+      --border: #d5c7b0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Lora', Georgia, serif;
+      line-height: 1.85;
+      font-size: 1.05rem;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Reading Progress Bar */
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--crimson), var(--accent));
+      z-index: 1000;
+      transition: width 0.08s linear;
+    }
+
+    /* Sticky Top Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+
+    .nav-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0.7rem 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-family: 'Playfair Display SC', serif;
+      font-size: 0.95rem;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 0.3rem 0.58rem;
+      border-radius: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text);
+      background-color: var(--accent-soft);
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 0.35rem 0.7rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background-color: var(--surface-elevated);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Main Container */
+    main {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 5rem;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 2rem 0 2.75rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 2.5rem;
+    }
+
+    .hero .subtitle {
+      font-family: 'Inter', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.75rem;
+      color: var(--crimson);
+      margin-bottom: 0.75rem;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display SC', serif;
+      font-size: clamp(1.9rem, 4vw, 2.7rem);
+      line-height: 1.25;
+      color: var(--accent);
+      margin-bottom: 0.8rem;
+    }
+
+    .hero p {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Live Player Tracker Strip */
+    .tracker-panel {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+      margin-bottom: 2.5rem;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .tracker-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.85rem;
+    }
+
+    .tracker-title {
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+    }
+
+    .tracker-act-badge {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      background-color: var(--surface-elevated);
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .player-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 0.55rem;
+    }
+
+    .player-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      background-color: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.5rem 0.65rem;
+      transition: opacity 0.25s ease, border-color 0.2s ease;
+    }
+
+    .player-card.eliminated {
+      opacity: 0.52;
+      border-color: rgba(196, 69, 54, 0.55);
+    }
+
+    .player-card.eliminated .player-name {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .player-left {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      min-width: 0;
+    }
+
+    .death-x {
+      color: var(--crimson);
+      font-weight: 700;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .player-name {
+      font-size: 0.85rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .player-seat {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .side-select {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      background-color: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 0.22rem 0.35rem;
+      cursor: pointer;
+    }
+
+    .side-select.detectives {
+      border-color: #4ea8de;
+      color: #8ecae6;
+    }
+
+    .side-select.mib {
+      border-color: var(--crimson);
+      color: #f28482;
+    }
+
+    /* Act Styling */
+    section.act {
+      margin-bottom: 3.5rem;
+      scroll-margin-top: 76px;
+    }
+
+    .act-header {
+      text-align: center;
+      margin: 2.5rem 0 2rem;
+    }
+
+    .act-label {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .act-header h2 {
+      font-family: 'Playfair Display SC', serif;
+      font-size: 1.65rem;
+      color: var(--accent);
+    }
+
+    p {
+      margin-bottom: 1.25rem;
+      text-align: left;
+    }
+
+    /* Illustration Cards */
+    figure.illustration {
+      margin: 2.2rem 0;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+    }
+
+    .img-frame {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      border-radius: 6px;
+      background-color: var(--surface-elevated);
+      cursor: zoom-in;
+    }
+
+    .img-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      transition: transform 0.25s ease;
+    }
+
+    .img-frame img:hover { transform: scale(1.015); }
+
+    .img-placeholder {
+      padding: 3rem 1.5rem;
+      text-align: center;
+      border: 1px dashed var(--border);
+      border-radius: 6px;
+      color: var(--text-muted);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      display: none;
+    }
+
+    .img-placeholder code {
+      display: inline-block;
+      margin-top: 0.4rem;
+      padding: 0.15rem 0.45rem;
+      background-color: var(--bg);
+      color: var(--accent);
+      border-radius: 4px;
+      font-size: 0.8rem;
+    }
+
+    figure.illustration figcaption {
+      margin-top: 0.65rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      text-align: center;
+      font-style: italic;
+    }
+
+    /* Coming Soon Box for Act 4 */
+    .coming-soon-box {
+      text-align: center;
+      padding: 3.5rem 1.5rem;
+      background-color: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      font-family: 'Inter', sans-serif;
+      color: var(--text-muted);
+    }
+
+    .coming-soon-box strong {
+      display: block;
+      font-family: 'Playfair Display SC', serif;
+      font-size: 1.5rem;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+    }
+
+    /* Epilogue Card Flip Section */
+    .epilogue-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+
+    .flip-card {
+      perspective: 900px;
+      height: 245px;
+      cursor: pointer;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0.9rem;
+      text-align: center;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .flip-front {
+      background: radial-gradient(circle at top, var(--surface-elevated), var(--surface));
+    }
+
+    .flip-front .card-crest {
+      font-family: 'Playfair Display SC', serif;
+      font-size: 1.35rem;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+
+    .flip-front .card-player {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .flip-front .card-hint {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 0.45rem;
+    }
+
+    .flip-back {
+      transform: rotateY(180deg);
+      background-color: var(--surface-elevated);
+    }
+
+    .flip-back .slot-tag {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--crimson);
+      margin-bottom: 0.35rem;
+    }
+
+    .flip-back .slot-name {
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--accent);
+    }
+
+    .divider {
+      text-align: center;
+      color: var(--accent);
+      opacity: 0.5;
+      margin: 2.5rem 0;
+      letter-spacing: 0.5em;
+      font-size: 0.9rem;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1300;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 1.5rem;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-header h3 {
+      font-family: 'Playfair Display SC', serif;
+      color: var(--accent);
+      font-size: 1.15rem;
+    }
+
+    .role-group h4 {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--crimson);
+      margin: 1rem 0 0.5rem;
+    }
+
+    .role-list {
+      list-style: none;
+      display: grid;
+      gap: 0.45rem;
+      font-size: 0.85rem;
+      line-height: 1.45;
+    }
+
+    .role-list li {
+      background-color: var(--surface-elevated);
+      padding: 0.55rem 0.75rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    .role-list strong { color: var(--accent); }
+
+    /* Fake Captcha / Troll Modal */
+    .captcha-box {
+      max-width: 430px;
+      text-align: center;
+    }
+
+    .captcha-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.45rem;
+      margin: 1rem 0;
+    }
+
+    .captcha-tile {
+      background-color: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.9rem 0.4rem;
+      font-size: 0.8rem;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .captcha-tile.selected {
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .captcha-msg {
+      min-height: 1.3rem;
+      font-size: 0.84rem;
+      color: var(--crimson);
+      margin-bottom: 0.75rem;
+    }
+
+    /* Lightbox */
+    #lightbox {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1500;
+      padding: 1.5rem;
+      cursor: zoom-out;
+    }
+
+    #lightbox.open { display: flex; }
+
+    #lightbox img {
+      max-width: 95vw;
+      max-height: 92vh;
+      border-radius: 8px;
+    }
+
+
+    /* Mobile & Touch Ergonomics */
+    html, body {
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    button, a, select, .captcha-tile, .flip-card {
+      touch-action: manipulation;
+    }
+
+    @media (max-width: 768px) {
+      header {
+        padding-top: env(safe-area-inset-top);
+      }
+
+      .nav-inner {
+        padding: 0.55rem 0.85rem;
+        gap: 0.5rem;
+      }
+
+      .brand {
+        font-size: 0.88rem;
+      }
+
+      .nav-links {
+        order: 3;
+        width: 100%;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 0.2rem;
+        gap: 0.25rem;
+      }
+
+      .nav-links::-webkit-scrollbar {
+        display: none;
+      }
+
+      .nav-links a {
+        flex: 0 0 auto;
+        font-size: 0.78rem;
+        padding: 0.35rem 0.65rem;
+        min-height: 36px;
+        display: inline-flex;
+        align-items: center;
+      }
+
+      .btn {
+        min-height: 36px;
+        padding: 0.4rem 0.68rem;
+        font-size: 0.78rem;
+      }
+
+      main {
+        padding: 1.5rem 0.95rem 4rem;
+      }
+
+      body {
+        font-size: 1rem;
+        line-height: 1.78;
+      }
+
+      .hero {
+        padding: 1.25rem 0 1.85rem;
+        margin-bottom: 1.6rem;
+      }
+
+      .tracker-panel {
+        padding: 0.85rem;
+        margin-bottom: 1.8rem;
+      }
+
+      .player-grid {
+        grid-template-columns: 1fr;
+        gap: 0.45rem;
+      }
+
+      .player-card {
+        padding: 0.55rem 0.7rem;
+      }
+
+      .side-select {
+        min-height: 36px;
+        font-size: 0.78rem;
+        padding: 0.3rem 0.45rem;
+      }
+
+      section.act {
+        scroll-margin-top: 104px;
+        margin-bottom: 2.6rem;
+      }
+
+      .act-header h2 {
+        font-size: 1.4rem;
+      }
+
+      figure.illustration {
+        margin: 1.5rem 0;
+        padding: 0.6rem;
+      }
+
+      .epilogue-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.65rem;
+      }
+
+      .flip-card {
+        height: 195px;
+      }
+
+      .modal {
+        max-height: 90vh;
+        padding: 1.1rem;
+        border-radius: 10px;
+      }
+
+      .captcha-tile {
+        min-height: 54px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.55rem 0.35rem;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .epilogue-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+
+    header#site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 900;
+    }
+
+    body {
+      padding-top: 64px;
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding-top: 98px;
+      }
+    }
+
+    .nav-inner {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+    }
+
+    .brand { justify-self: start; }
+    .nav-links { justify-self: center; }
+    .nav-actions { justify-self: end; }
+
+    .hero-synopsis {
+      max-width: 600px;
+      margin: 1rem auto 0;
+      text-align: center;
+    }
+
+    .hero-synopsis p {
+      text-align: center;
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      margin-bottom: 0.8rem;
+    }
+
+    .hero-synopsis .truth-line {
+      color: var(--accent);
+      margin-bottom: 0;
+    }
+
+    .skip-bar {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 1.15rem;
+    }
+
+    .epilogue-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 0.85rem;
+      margin-top: 1rem;
+    }
+
+    /* Span 2 columns each on a 6-col grid = 3 cards per row; last card centered */
+    .epilogue-grid .flip-card {
+      grid-column: span 2;
+      height: 225px;
+    }
+
+    .epilogue-grid .flip-card.last-card {
+      grid-column: 3 / span 2;
+    }
+
+    .suspicion-card {
+      margin-top: 1.6rem;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .suspicion-card h3 {
+      font-family: 'Playfair Display SC', serif;
+      color: var(--accent);
+      font-size: 1.1rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .suspicion-card > p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 0.9rem;
+    }
+
+    .suspicion-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.75rem;
+      align-items: end;
+    }
+
+    .suspicion-controls label {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      font-size: 0.8rem;
+      color: var(--text);
+    }
+
+    .suspicion-controls select {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.84rem;
+      padding: 0.45rem 0.6rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background-color: var(--surface-elevated);
+      color: var(--text);
+    }
+
+    .suspicion-saved {
+      margin-top: 0.75rem;
+      font-size: 0.82rem;
+      color: var(--accent);
+      min-height: 1.1rem;
+    }
+
+    @media (max-width: 768px) {
+      .nav-inner {
+        display: flex;
+        flex-wrap: wrap;
+      }
+
+      .epilogue-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.65rem;
+      }
+
+      .epilogue-grid .flip-card,
+      .epilogue-grid .flip-card.last-card {
+        grid-column: span 1;
+        height: 185px;
+      }
+    }
+
+
+    /* Two-Section Character Guessing Cards (3x3 + 2 bottom) */
+    .cards-board {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 0.95rem;
+      margin-top: 1.1rem;
+      width: 100%;
+    }
+
+    .char-card {
+      grid-column: span 2;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .char-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    /* Cards 10 & 11 (Cash & Sun) centered together on row 4 */
+    .char-card.bottom-left {
+      grid-column: 2 / span 2;
+    }
+
+    .char-card.bottom-right {
+      grid-column: 4 / span 2;
+    }
+
+    .char-card.is-gm {
+      border-color: rgba(212, 163, 89, 0.65);
+    }
+
+    .char-card.is-eliminated .char-art-wrap img {
+      filter: grayscale(70%);
+      opacity: 0.72;
+    }
+
+    /* Section 1: Character Illustration */
+    .char-art-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3.6;
+      background: linear-gradient(180deg, var(--surface-elevated), var(--surface));
+      border-bottom: 1.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .char-art-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .char-art-placeholder {
+      text-align: center;
+      padding: 0.75rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .char-art-placeholder .ph-icon {
+      display: block;
+      font-size: 1.65rem;
+      color: var(--accent);
+      opacity: 0.65;
+      margin-bottom: 0.3rem;
+    }
+
+    /* Section 2: Name, Status, Your Guess */
+    .char-info {
+      padding: 0.75rem 0.85rem 0.9rem;
+      font-family: 'Inter', sans-serif;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      flex: 1;
+    }
+
+    .char-name {
+      text-align: center;
+      font-family: 'Playfair Display SC', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.03em;
+    }
+
+    .char-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .char-row .label-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background-color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .status-pill {
+      font-weight: 600;
+      font-size: 0.74rem;
+      padding: 0.12rem 0.5rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .status-pill.alive {
+      color: #7ae582;
+      border-color: rgba(122, 229, 130, 0.35);
+      background-color: rgba(122, 229, 130, 0.08);
+    }
+
+    .status-pill.eliminated {
+      color: #f28482;
+      border-color: rgba(196, 69, 54, 0.45);
+      background-color: rgba(196, 69, 54, 0.12);
+    }
+
+    .status-pill.gm {
+      color: var(--accent);
+      border-color: rgba(212, 163, 89, 0.45);
+      background-color: var(--accent-soft);
+    }
+
+    .char-guess-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      margin-top: 0.1rem;
+    }
+
+    .char-guess-label {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .char-guess-label .label-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background-color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .char-guess-select {
+      width: 100%;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      padding: 0.42rem 0.55rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background-color: var(--surface-elevated);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .char-guess-select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .cards-save-note {
+      text-align: center;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      color: var(--accent);
+      min-height: 1.2rem;
+      margin-top: 0.85rem;
+    }
+
+    @media (max-width: 768px) {
+      .cards-board {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.65rem;
+      }
+
+      .cards-board .char-card,
+      .cards-board .char-card.bottom-left,
+      .cards-board .char-card.bottom-right {
+        grid-column: auto / span 1;
+      }
+
+      .cards-board .char-card.is-gm {
+        grid-column: 1 / -1;
+        max-width: 240px;
+        width: 100%;
+        justify-self: center;
+      }
+    }
+
+
+    /* Lock Guess Controls */
+    .lock-bar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-top: 1.25rem;
+    }
+
+    .btn-lock {
+      background-color: var(--accent);
+      color: #0f1115;
+      border-color: var(--accent);
+      font-weight: 600;
+      padding: 0.5rem 1.15rem;
+      font-size: 0.85rem;
+    }
+
+    .btn-lock:hover {
+      opacity: 0.92;
+      color: #0f1115;
+    }
+
+    .lock-status-badge {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      color: var(--accent);
+      display: none;
+    }
+
+    .lock-status-badge.visible {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .char-guess-select:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    /* Epilogue Result Score & Flip Cards */
+    .epilogue-score-bar {
+      display: flex;
+      justify-content: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+      margin: 1rem 0 1.4rem;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .score-pill {
+      padding: 0.42rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .score-pill.right {
+      color: #7ae582;
+      border-color: rgba(122, 229, 130, 0.4);
+      background-color: rgba(122, 229, 130, 0.08);
+    }
+
+    .score-pill.wrong {
+      color: #f28482;
+      border-color: rgba(196, 69, 54, 0.55);
+      background-color: rgba(196, 69, 54, 0.14);
+    }
+
+    .epilogue-results-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 0.9rem;
+      margin-top: 1rem;
+    }
+
+    .result-flip-card {
+      perspective: 900px;
+      height: 155px;
+      cursor: pointer;
+    }
+
+    .result-flip-card.is-right {
+      cursor: default;
+    }
+
+    .result-flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .result-flip-card.flipped .result-flip-inner {
+      transform: rotateY(180deg);
+    }
+
+    .result-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      padding: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-family: 'Inter', sans-serif;
+      gap: 0.35rem;
+    }
+
+    .result-flip-card.is-wrong .result-front {
+      border-color: #c44536;
+      background-color: rgba(196, 69, 54, 0.14);
+    }
+
+    .result-flip-card.is-right .result-front {
+      border-color: rgba(122, 229, 130, 0.45);
+      background-color: rgba(122, 229, 130, 0.08);
+    }
+
+    .result-back {
+      transform: rotateY(180deg);
+      border-color: var(--accent);
+      background-color: var(--surface-elevated);
+    }
+
+    .result-name {
+      font-family: 'Playfair Display SC', serif;
+      font-size: 0.96rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .result-guess {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .result-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .result-flip-card.is-wrong .result-tag { color: #f28482; }
+    .result-flip-card.is-right .result-tag { color: #7ae582; }
+    .result-back .result-tag { color: var(--accent); }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem 3rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <div class="header-hover-zone" aria-hidden="true"></div>
+  <header id="site-header">
+    <div class="nav-inner">
+      <a href="#top" class="brand">VỤ ÁN 1340A</a>
+      <nav class="nav-links" aria-label="Các hồi">
+        <a href="#act-0">Hồi 0</a>
+        <a href="#act-1">Hồi 1</a>
+        <a href="#act-2">Hồi 2</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="btn" id="roles-btn" type="button">VAI</button>
+        <button class="btn" id="theme-btn" type="button">Nền Giấy</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div class="subtitle">MỘT SẢN PHẨM CỦA SORU</div>
+      <h1>VỤ ÁN 1340A: CHUYẾN DU THUYỀN HALLOWEEN ĐEN</h1>
+      <div class="hero-synopsis">
+        <p><em>Một du thuyền hạng sang rẽ sóng ra đại dương tăm tối, rộn ràng những mặt nạ và bóng hình của đêm Halloween. Đâu đó giữa đám khách hóa trang, những đặc vụ áo đen máu lạnh đã lẻn lên tàu, săn lùng một mục tiêu duy nhất: Kudo Shinichi.</em></p>
+        <p><em>Quanh một chiếc bàn lặng lẽ trong lớp học, mười lá bài úp biến một buổi chiều thảnh thơi thành cuộc đấu trí âm thầm. Mỗi ánh mắt là một manh mối, mỗi lời nói là một phép thử, và chẳng ai thật sự là người mà họ tự nhận.</em></p>
+        <p class="truth-line"><em>Sự thật chỉ có một!</em></p>
+      </div>
+    </div>
+
+    <!-- ACT 0 -->
+    <section class="act" id="act-0" data-act="0">
+      <div class="act-header">
+        <span class="act-label">Hồi 0</span>
+        <h2>Mở Màn</h2>
+      </div>
+
+      <p>Đó là hai tiết cuối trong ngày, không bài vở, không ghi chép, và chẳng có lý do gì để phải nói nhỏ. Xung quanh, cả lớp tản ra thành từng nhóm riêng: tám chuyện, chơi board game, hoặc ngủ tới khi chuông reng, hoàn toàn không hay biết một cuộc chiến sắp nổ ra quanh một cái bàn.</p>
+      <p>Sáu đứa tụi tôi còn chẳng buồn rời chỗ ngồi quen thuộc. Khôi cắm chốt gần giữa dãy dưới, xào xấp bài mỏng điêu luyện như dân chuyên. Tôi khá tự hào về cậu ta, một người hồi trước mở miệng thôi còn lúng ta lúng túng, giờ đã đứng ra làm Quản trò của cả bàn. Đức ngồi bên phải cậu ta, khoanh tay như mọi khi. Cậu ấy toát ra cái vibe anh bạn ngầu lòi, mà thành thật thì cũng ngầu thiệt. Mấy đứa con gái ngồi đối diện, có thêm Anh là lính mới sau khi ngồi coi em họ mình, Tiên, chơi hai ván trước. Tôi chiếm chỗ ngoài cùng bên phải ở đầu dưới, ngồi cạnh thằng cốt, Tuấn, ít nói, lạnh như tiền, gần như không hó hé chữ nào cho tới lúc thật sự cần.</p>
+      <p>Từ góc này, tôi nhìn được gần như trọn cả bàn, gần như thôi. Phía tận cùng bên trái là Dũng, chống cằm lên tay, người chơi sắc sảo nhất phía đối diện dù số ván cậu ta chơi còn lâu mới bằng tôi, và Nam thì bị kẹp ngay giữa cậu ta với Trang. Trang, Hương và Ngọc là bộ ba con gái mà tôi khoái chọc. Hương thì ngược lại, lúc nào cũng nhìn tôi như muốn bắn laser từ mắt ra, chiếu cho tới khi tôi tan cùng mây khói luôn. Mà thôi, công bằng đó, tôi cũng muốn thiêu nó thành tro luôn. Giỡn thôi à nha.</p>
+      <p>"Anh là người mới thiệt, nên để tui giải thích sơ sơ, ha?" Khôi nói. "Trò này diễn ra trong một thế giới giả tưởng, rẽ nhánh từ Thám tử lừng danh Conan. Tụi mình đang ở trên một du thuyền mở tiệc Halloween, nên ai cũng hóa trang. Lợi dụng chuyện đó, Tổ chức Áo Đen trà trộn vào, định thủ tiêu Kudo Shinichi một lần cho xong. Tất nhiên, phe thám tử biết tỏng tụi nó đang âm mưu gì, và chiến tranh ngầm nổ ra giữa họ với Bọn Áo Đen. Mục tiêu của Bọn Áo Đen là giết Kudo Shinichi, còn phe thám tử phải tìm ra ai là Gin và tóm hắn vào buổi sáng."</p>
+      <p>Tụi tôi thuộc làu bối cảnh, vai cũng vậy. Ván này, phe thám tử có Kudo Shinichi, mỗi đêm được điều tra một người xem có thuộc Tổ chức Áo Đen không; Mori Ran, biết thân phận của Shinichi và mỗi đêm bảo vệ được một người, miễn không phải cùng một người hai đêm liên tiếp; Mori Kogoro, được miễn bị treo cổ một lần nếu lật vai; Suzuki Sonoko, dân thường chính hiệu, không có năng lực gì; Hiroshi Agasa, cũng biết Shinichi là ai; Akai Shuichi, giữ Viên Đạn Bạc dùng một lần để bắn một người trong đêm; và Amuro Tooru, có thể hy sinh bản thân để cứu mục tiêu của Tổ chức Áo Đen.</p>
+      <p>Phía bên kia, Bọn Áo Đen có ba lá bài nằm trong bóng tối: Gin, có thể lật vai bất cứ khi nào gặp nguy để bắn một người chơi; Vermouth, có thể cải trang thành người chết gần nhất trong đêm trước và mượn vai của họ trong một đêm một ngày; và một Hung Thủ, không có năng lực gì thêm ngoài việc làm công cho Tổ chức.</p>
+      <p>Lá bài của tôi trượt trên mặt bàn tới. Tôi nhấc một góc lên, liếc cái tên in bên dưới chiếc mặt nạ, rồi đặt xuống mà không để một cơ mặt nào giật. Bên cạnh, Tuấn coi bài với gương mặt hoàn toàn vô cảm. Lần nào cũng vậy, lầm lì và kín tiếng. Ai mà chỉ đánh giá cậu ta qua số lời nói mỗi ván thì sẽ chẳng bao giờ nhận ra cậu ta đang soi mọi người kỹ cỡ nào. Bên kia bàn, Hương bắt gặp tôi đang nhìn. Mặt nó lập tức nhăn lại, chân mày dựng ngược, lườm trả ngay.</p>
+      <p>"Nhìn cái chó gì?" nó hỏi.</p>
+      <p>"Nhìn coi cái mặt mày trông đần như nào ấy," tôi đáp bằng giọng thường ngày. Chuyện này ngày nào cũng diễn ra, nên chẳng ai thèm thắc mắc về mối thù của tụi tôi nữa; tới nước này nó gần như là truyền thống rồi.</p>
+
+      <figure class="illustration">
+        <div class="img-frame">
+          <img src="images/01-scent-vs-protagonist.png" alt="Hương đại chiến NVC" onerror="handleImgError(this)">
+          <div class="img-placeholder">
+            Minh họa 1: <strong>Hương đại chiến NVC</strong><br>
+            Đặt ảnh của bạn tại <code>images/01-scent-vs-protagonist.png</code>
+          </div>
+        </div>
+        <figcaption>Hương đại chiến NVC — truyền thống hằng ngày ở bàn cuối.</figcaption>
+      </figure>
+
+      <p>Ở phía bên kia bàn, Đức ngả người ra ghế, lá bài đã úp xuống lại. Bình thản, gần như không đọc được gì. Trong đám này, cậu ta là người tôi ít muốn xem thường nhất. Dũng cũng vậy, đầu óc bén như thế thì nguy hiểm lắm, nên tôi phải để mắt kỹ cả hai. Trong khi đó, Ngọc, đứa tốt bụng, ấm áp và hiền dịu nhất nhóm, thở hắt ra đầy bực bội vì bốc trúng lá bài phế. Mà thôi, không trách được; phản ứng vậy là hợp lý, thiệt sự. Ngoài ra thì ai cũng diễn tròn vai khi coi bài của mình.</p>
+      <p>"Tụi bây ơi, tới giờ đi ngủ," Khôi lên tiếng phá vỡ sự im lặng. "Tất cả đã bị chuốc thuốc và chìm vào giấc ngủ..."</p>
+      <p>Không ngờ cậu ta chịu đọc lời dẫn nhập tâm tới vậy, mà thôi, ít ra cũng có tiến bộ.</p>
+      <p>Và thế là đêm của tụi tôi bắt đầu, rồi kết thúc trong chớp mắt.</p>
+    </section>
+
+    <div class="divider">• • •</div>
+
+    <!-- ACT 1 -->
+    <section class="act" id="act-1" data-act="1">
+      <div class="act-header">
+        <span class="act-label">Hồi 1</span>
+        <h2>Cái Chết Được Báo Trước</h2>
+      </div>
+
+      <p>"Chào buổi sáng tụi bây," Khôi ngân nga với sự hào hứng hơi bị lố. "Đêm đầu tiên đã qua, và đáng tiếc thay, có một người không qua khỏi. Ngọc đã chết."</p>
+      <p>Cả bàn ồ lên rên rỉ, trừ Ngọc, đang gục luôn xuống, trán dán vào mặt gỗ.</p>
+      <p>"Vai này đâu có tệ, sao lại là taooooo?" Ngọc mếu máo. "Tên mình nằm chình ình trên thớt mà tao còn không được quyền chọn cứu ai luôn á."</p>
+      <p>Vài người cười xòa, coi như xui xẻo Ngày Một, nhưng cách nói của nhỏ cứ lởn vởn trong đầu tôi một lúc. Nhỏ đẩy lá bài về góc nghĩa địa rồi kéo ghế lùi ra.</p>
+
+      <figure class="illustration">
+        <div class="img-frame">
+          <img src="images/02-jade-card.png" alt="Ngọc chấp nhận số phận, nộp bài cho Khôi" onerror="handleImgError(this)">
+          <div class="img-placeholder">
+            Minh họa 2: <strong>Ngọc chấp nhận số phận, nộp bài cho Khôi</strong><br>
+            Đặt ảnh của bạn tại <code>images/02-jade-card.png</code>
+          </div>
+        </div>
+        <figcaption>Ngọc chấp nhận số phận, nộp bài cho Khôi.</figcaption>
+      </figure>
+
+      <p>"Ba phút bắt đầu," Khôi gõ gõ xấp bài. "Thảo luận đi."</p>
+      <p>"Là nó đó," Hương đập hai tay xuống bàn. "Treo nó ngay. Thà giết lầm còn hơn bỏ sót."</p>
+      <p>"Lại nữa rồi," tôi thở dài. "Mới hết đêm đầu mà mày đã đòi quăng tao xuống biển cho cá mập cắn? Tao chỉ là một người dân tội nghiệp, vô tội, ít ra là vậy..." tôi mỉa mai, kèm đôi mắt cún con.</p>
+      <p>"Bớt diễn đi, thằng quỷ," Hương bật lại. "Nhìn nó kìa, Ngọc chết mà ngồi tỉnh bơ. Đáng nghi chắc luôn."</p>
+      <p>Đức chen vào. "Mới ngày đầu, la làng cũng đâu chứng minh được gì," cậu ta nói tiếp, giọng trầm và thong thả. "Trực giác thì được, nhưng quăng người ta qua cửa sổ chỉ vì họ ồn quá hay im quá là mình đang làm giùm việc của TỤI NÓ."</p>
+      <p>"Ôi cảm ơn nha," tôi nói. "Cuối cùng cũng có người biết xài não."</p>
+      <p>"Im đi, đừng có nịnh ổng, với não tao vẫn chạy tốt," Hương gắt.</p>
+      <p>"Thật ra Đức nói đúng," Nam nhảy vào. "Với lại Hương, nhớ ván trước không? Bà cũng hô y chang bài 'thà giết lầm còn hơn bỏ sót' trong khi bà mới là đứa xạo chó." Vừa dứt lời, mắt Nam liếc qua Dũng trong tích tắc, kiểu như đang xin xác nhận. Dũng không nhúc nhích, chỉ đảo mắt theo dõi cả vòng.</p>
+      <p>Nhỏ cãi lại: "Đó là ván khác! Giờ tao đang theo trực giác thôi!"</p>
+      <p>Rồi Trang nhập cuộc. "Nhỏ này thì lúc nào chả theo trực giác... Nhưng mà tao đồng ý với nó một điểm. Thằng này thảnh thơi quá mức. Tao không ưa." Ánh mắt nhỏ lướt qua đầu bàn bên trái rồi quay phắt về phía tôi. Bên cạnh tôi, Tuấn chưa nói câu nào; mắt cậu ta hạ xuống bàn tay Hương đang đặt trên bàn một thoáng, rồi trở lại chính giữa.</p>
+      <p>"Không biết nữa... mới ngày đầu mà treo người ta thì thấy ác ác sao á," Tiên nói. "Hay mình bỏ qua đi?"</p>
+      <p>"Khoan, được bỏ qua hả?" Anh chớp mắt. "Sao Hương đang tố ổng mà giờ ai cũng quay qua nhìn bả vậy?"</p>
+      <p>"Tại cái bàn này lật kèo lẹ lắm," tôi đáp. "Hương không có lấy một mẩu bằng chứng, chỉ được cái mồm to. Cứ kệ nó là nó la tới khi có thám tử chết luôn."</p>
+      <p>"Mày chỉ ghét tao thôi!" Hương hét lên.</p>
+      <p>"Nói làm như mày không ghét tao vậy!" tôi bật lại.</p>
+      <p>Thế rồi, Khôi tuyên bố. "Tới giờ bỏ phiếu!" làm ai nấy khựng lại, và màn bỏ phiếu bắt đầu.</p>
+      <p>Hương với Trang chỉ thẳng vào tôi, dĩ nhiên. Tiên và Anh giơ tay bỏ qua; tôi cũng bỏ qua, coi cú đòn của Hương như tiếng ồn nền. Nam, Dũng, Đức và Tuấn làm cán cân nghiêng hẳn.</p>
+      <p>Kết quả cuối cùng được công bố: bốn phiếu cho Hương, ba phiếu bỏ qua, hai phiếu cho tôi.</p>
+
+      <figure class="illustration">
+        <div class="img-frame">
+          <img src="images/03-scent-backfired.png" alt="Hương tố người ta và bị dội ngược" onerror="handleImgError(this)">
+          <div class="img-placeholder">
+            Minh họa 3: <strong>Hương tố người ta và bị dội ngược</strong><br>
+            Đặt ảnh của bạn tại <code>images/03-scent-backfired.png</code>
+          </div>
+        </div>
+        <figcaption>Lời tố cáo của Hương — và màn quay xe cực gắt.</figcaption>
+      </figure>
+
+      <p>"Coi bộ Hương bị quăng xuống biển cho cá mập ăn rồi ha," Khôi cười toe.</p>
+      <p>"Tụi bây sẽ phải hối hận," Hương tuyên bố. "Nhất là mày. Đợi tao coi hết bài của tụi bây đi, tao ám cả cái bàn này luôn."</p>
+      <p>"Chào mừng gia nhập hội âm phủ," Ngọc trấn an. "Ít ra ngồi đây được coi tụi nó phát điên." Mắc cười ở chỗ, nếu Ngọc sống sót qua đêm đầu thì tôi đã ăn ba phiếu chứ không phải hai.</p>
+      <p>Quay đầu qua, tôi bắt gặp ánh mắt Tuấn trong nửa giây, không gật, không cười, chỉ là hiểu ý nhau, trước khi Khôi cho cả bàn đi ngủ. Mình và thằng này biết đọc suy nghĩ nhau từ khi nào z?</p>
+      <p>"Giấc ngủ tới rồi đây! Cúi đầu xuống nào tụi bây..."</p>
+    </section>
+
+    <div class="divider">• • •</div>
+
+    <!-- ACT 2 -->
+    <section class="act" id="act-2" data-act="2">
+      <div class="act-header">
+        <span class="act-label">Hồi 2</span>
+        <h2>Đêm Yên Ắng</h2>
+      </div>
+
+      <p>"Hello everynyan~" Khôi ngân nga. "May quá, đêm qua không ai chết hết! Ba phút bắt đầu."</p>
+      <p>Tiếng xì xầm ngạc nhiên lan khắp mấy cái bàn. Ở đầu đằng kia, Nam khẽ thở phào, vai chùng xuống khi liếc qua Dũng rồi vội vàng nhìn đi chỗ khác.</p>
+      <p>Không có xác nghĩa là có người đỡ trúng hoặc mục tiêu đã được cứu. Bình thường tôi dẫn nhịp từ sớm rồi lùi lại coi đứa nào sốt ruột; lần này tôi im từ đầu, để tiếng ồn trong lớp nhòe đi trong lúc phân tích xem ai mới thật sự là người cầm lái cả phòng.</p>
+      <p>"Khoan," Trang nói. "Không ai chết thì chắc chắn hung thủ giết hụt. Mà từ lúc hết ngày hôm qua tới giờ mày im re à."</p>
+      <p>"Đúng rồi, rõ ràng là nó, xử nó đi Trang!" Hương gáy từ nghĩa địa. Tôi thấy Ngọc đang nín cười, ủng hộ hết mình. Hội chị em cõi âm, chẳng có gì bất ngờ.</p>
+      <p>"Lại là tao?" tôi hỏi. "Hai ngày liền luôn đó Trang."</p>
+      <p>"Tao chỉ nói vậy thôi," Trang khăng khăng. "Hôm qua mày nói như cái máy, xong vừa nghe không ai chết là câm như hến. Hơi sú đó nha."</p>
+
+      <figure class="illustration">
+        <div class="img-frame">
+          <img src="images/04-page-instincts.png" alt="Trang vẫn tin theo trực giác rằng NVC là người của Bọn Áo Đen" onerror="handleImgError(this)">
+          <div class="img-placeholder">
+            Minh họa 4: <strong>Trang vẫn tin theo trực giác rằng NVC là người của Bọn Áo Đen</strong><br>
+            Đặt ảnh của bạn tại <code>images/04-page-instincts.png</code>
+          </div>
+        </div>
+        <figcaption>Trang, nhất quyết không nghe ai ngoài bản thân.</figcaption>
+      </figure>
+
+      <p>"Tao đang suy nghĩ," tôi bình tĩnh đáp. "Mà hôm qua tao cũng im rồi nếu Hương chịu ngậm mỏ lại. Không có bằng chứng thì mày chỉ đang mò cua bắt ếch theo cảm tính, đúng cái thứ vừa khiến Hương bị đá đít năm phút trước."</p>
+      <p>Hương nhép miệng chữ "Thằng chó" rồi trừng tôi, làm sống lưng tôi hơi lạnh. Tuấn, mặt vẫn đơ như mọi khi, đẩy cây viết nằm lạc ra xa tầm tay nhỏ vài phân.</p>
+      <p>"Viết của tao." Hương lầm bầm, Tuấn cuối cùng cũng phải trả lại trước áp lực của cái nhìn đó.</p>
+      <p>Tiên phá vỡ sự im lặng, hỏi: "Mà nè... mình bỏ qua nữa thì có phải là cho hung thủ thêm một đêm săn người thả ga không?"</p>
+
+      <figure class="illustration">
+        <div class="img-frame">
+          <img src="images/05-cash-skipping.png" alt="Tiên hỏi bỏ qua có phải lựa chọn hay không" onerror="handleImgError(this)">
+          <div class="img-placeholder">
+            Minh họa 5: <strong>Tiên hỏi bỏ qua có phải lựa chọn hay không</strong><br>
+            Đặt ảnh của bạn tại <code>images/05-cash-skipping.png</code>
+          </div>
+        </div>
+        <figcaption>Tiên lo bỏ qua hai lần là tặng không cho tụi nó một đêm.</figcaption>
+      </figure>
+
+      <p>"Ờ, bỏ qua hai lần liền có khôn không vậy?" Anh thắc mắc. "Cảm giác như mình đang câu giờ tới khi có người ngỏm."</p>
+      <p>"Câu giờ còn hơn bắn bừa," Dũng nói. "Chưa có manh mối thật sự mà quăng người ta ra lúc này chỉ tổ giúp phe kia."</p>
+      <p>Trước đó một lát, Dũng đã hất cằm nhẹ hết mức về phía Đức. Mặt Đức không hề nhúc nhích.</p>
+      <p>"Trang để ý mấy người im lặng là đúng, mà Dũng nói cũng đúng," Đức nói. "Đêm qua chẳng có gì xảy ra, nên mình đang mù tịt. Nhưng trong bàn này có người sắp hết kiên nhẫn rồi. Để coi ai chớp mắt trước."</p>
+      <p>Ánh mắt cậu ta nán lại trên người Tuấn.</p>
+      <p>"Chính xác," tôi nói. "Không manh mối, không đầu mối, vậy mà mình định phí một phiếu chỉ vì chán quá nên phóng phi tiêu trong bóng tối."</p>
+      <p>Trang mím môi, không phục nhưng thiếu lý lẽ. Tôi nhìn ra là nhỏ muốn chứng minh điều gì đó, nhưng vai của nhỏ, dù là vai gì, không cho phép. Rốt cuộc, phiếu bỏ qua lại càn quét cả bàn.</p>
+      <p>Khi mọi người cúi đầu xuống, Tuấn nghiêng qua vừa đủ để chỉ mình tôi nghe.</p>
+      <p>"Dũng với Nam," cậu ta thì thầm. "Tụi nó rù rì suốt cả vòng."</p>
+
+      <figure class="illustration">
+        <div class="img-frame">
+          <img src="images/06-week-whispers.png" alt="Lời thì thầm của Tuấn" onerror="handleImgError(this)">
+          <div class="img-placeholder">
+            Minh họa 6: <strong>Lời thì thầm của Tuấn</strong><br>
+            Đặt ảnh của bạn tại <code>images/06-week-whispers.png</code>
+          </div>
+        </div>
+        <figcaption>Lời cảnh báo khẽ của Tuấn trước giờ tắt đèn.</figcaption>
+      </figure>
+
+      <p>Tôi khẽ gật đầu một cái. "Thú vị đấy, sao tự nhiên tụi nó thân nhau dữ vậy?"</p>
+      <p>Trong lúc tôi đang ngẫm nghĩ, Khôi lại một lần nữa giở trò hài hước, thông báo: "Màn đêm buông xuống, cúi đầu nào tụi bây. Đi ngủ khò khò..."</p>
+      <p>Trong lúc đầu óc còn mải quay cuồng, tôi nhận ra đêm nay sẽ khác... rồi một tiếng súng vang lên từ đằng xa.</p>
+    </section>
+
+    <div class="divider">• • •</div>
+
+    <!-- DEMO END TEASER -->
+    <section class="act" id="demo-end" data-act="3">
+      <div class="coming-soon-box">
+        <strong>Hết Bản Demo</strong>
+        Cảm ơn bạn đã đọc! Hồi 3, các thẻ đoán vai, Hồi 4 và Vĩ Thanh được để dành cho bản đầy đủ.
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Án Mạng Đêm Halloween Trên Biển · Bản Demo (Hồi 0–2)
+  </footer>
+
+  <!-- Spoiler-Free Role Roster Modal -->
+  <div class="modal-backdrop" id="roles-modal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-labelledby="roles-title">
+      <div class="modal-header">
+        <h3 id="roles-title">Danh Sách Vai (Không Spoil)</h3>
+        <button class="btn" id="close-roles" type="button">Đóng</button>
+      </div>
+      <div class="role-group">
+        <h4>Phe Thám Tử (7 Lá)</h4>
+        <ul class="role-list">
+          <li><strong>Kudo Shinichi:</strong> Mỗi đêm điều tra một người chơi để biết họ có thuộc Tổ chức Áo Đen không.</li>
+          <li><strong>Mori Ran:</strong> Biết thân phận của Shinichi; mỗi đêm bảo vệ một người chơi (không được chọn cùng một người hai đêm liên tiếp).</li>
+          <li><strong>Mori Kogoro:</strong> Được miễn bị treo cổ một lần nếu lật vai.</li>
+          <li><strong>Suzuki Sonoko:</strong> Dân thường, không có năng lực đặc biệt.</li>
+          <li><strong>Hiroshi Agasa:</strong> Biết Shinichi là ai.</li>
+          <li><strong>Akai Shuichi:</strong> Giữ Viên Đạn Bạc dùng một lần để bắn một người chơi trong đêm.</li>
+          <li><strong>Amuro Tooru:</strong> Có thể hy sinh bản thân để cứu mục tiêu của Tổ chức Áo Đen.</li>
+        </ul>
+      </div>
+      <div class="role-group">
+        <h4>Bọn Áo Đen (3 Lá)</h4>
+        <ul class="role-list">
+          <li><strong>Gin:</strong> Có thể lật vai bất cứ khi nào gặp nguy để bắn một người chơi.</li>
+          <li><strong>Vermouth:</strong> Cải trang thành người chết gần nhất trong đêm trước và mượn vai của họ trong một đêm một ngày.</li>
+          <li><strong>Hung Thủ:</strong> Không có năng lực gì thêm ngoài việc làm công cho Tổ chức.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Image Lightbox -->
+  <div id="lightbox">
+    <img id="lightbox-img" src="" alt="Ảnh minh họa cỡ lớn">
+  </div>
+
+  <script>
+    // Scroll Progress + Active Act Highlight
+    const actSections = Array.from(document.querySelectorAll('section.act[data-act]'));
+    const navLinks = Array.from(document.querySelectorAll('.nav-links a'));
+
+    function updateScrollState() {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      document.getElementById('progress-bar').style.width = (docHeight > 0 ? (scrollTop / docHeight) * 100 : 0) + '%';
+
+      let activeSection = actSections[0];
+      for (const sec of actSections) {
+        const headerOffset = window.innerWidth <= 768 ? 190 : 160;
+        if (sec.getBoundingClientRect().top <= headerOffset) activeSection = sec;
+      }
+      if (activeSection) {
+        const id = activeSection.id;
+        navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${id}`));
+      }
+    }
+
+    window.addEventListener('scroll', updateScrollState);
+
+    // Theme Toggle
+    const themeBtn = document.getElementById('theme-btn');
+    themeBtn.addEventListener('click', () => {
+      document.body.classList.toggle('paper-theme');
+      themeBtn.textContent = document.body.classList.contains('paper-theme') ? 'Nền Tối' : 'Nền Giấy';
+    });
+
+    // Role Roster Modal
+    const rolesModal = document.getElementById('roles-modal');
+    document.getElementById('roles-btn').addEventListener('click', () => {
+      rolesModal.classList.add('open');
+      rolesModal.setAttribute('aria-hidden', 'false');
+    });
+    document.getElementById('close-roles').addEventListener('click', () => {
+      rolesModal.classList.remove('open');
+      rolesModal.setAttribute('aria-hidden', 'true');
+    });
+    rolesModal.addEventListener('click', (e) => { if (e.target === rolesModal) rolesModal.classList.remove('open'); });
+
+    // Image Fallback + Lightbox
+    function handleImgError(img) {
+      img.style.display = 'none';
+      const placeholder = img.nextElementSibling;
+      if (placeholder) placeholder.style.display = 'block';
+    }
+
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    document.querySelectorAll('.img-frame img').forEach(img => {
+      img.addEventListener('click', () => {
+        if (img.style.display === 'none') return;
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightbox.classList.add('open');
+      });
+    });
+    lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
+
+    updateScrollState();
+  </script>
+</body>
+</html>
